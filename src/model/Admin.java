@@ -7,6 +7,6 @@ public class Admin extends Pengguna{
     }
 
     public Admin (int idPengguna, String nama, String username, String password){
-        super(idPengguna, nama, username, password, password);
+        super(idPengguna, nama, username, password, "Admin");
     }
 }
