@@ -1,10 +1,11 @@
 package ui;
 
+import java.awt.*;
+import java.util.Arrays;
+import java.util.concurrent.ExecutionException;
+import javax.swing.*;
 import model.Pengguna;
 import service.AuthService;
-import javax.swing.*;
-import java.awt.*;
-import java.util.concurrent.ExecutionException;
 
 public class LoginFrame extends JFrame {
 
@@ -67,7 +68,7 @@ public class LoginFrame extends JFrame {
         String username = usernameField.getText().trim();
         char[] passwordChars = passwordField.getPassword();
         String password = new String(passwordChars);
-        java.util.Arrays.fill(passwordChars, '\0');
+        Arrays.fill(passwordChars, '\0');
 
         if (username.isEmpty() || password.isEmpty()) {
             JOptionPane.showMessageDialog(
@@ -96,13 +97,8 @@ public class LoginFrame extends JFrame {
                     Pengguna pengguna = get();
 
                     if (pengguna != null) {
-                        JOptionPane.showMessageDialog(
-                            LoginFrame.this,
-                            "Login berhasil. Selamat datang, " + pengguna.getNama() + "!",
-                            "Login Berhasil",
-                            JOptionPane.INFORMATION_MESSAGE
-                        );
-                        passwordField.setText("");
+                        new DashboardFrame(pengguna).setVisible(true);
+                        dispose();
                     } else {
                         JOptionPane.showMessageDialog(
                             LoginFrame.this,
