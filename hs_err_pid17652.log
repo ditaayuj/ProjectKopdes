@@ -1,0 +1,264 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 197132288 bytes. Error detail: G1 virtual space
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Zero Based Compressed Oops mode in which the Java heap is
+#     placed in the first 32GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 32GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_windows.cpp:3551), pid=17652, tid=29088
+#
+# JRE version:  (25.0.5.1+2) (build )
+# Java VM: OpenJDK 64-Bit Server VM (25.0.5.1+2-LTS, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -XX:+ShowCodeDetailsInExceptionMessages Main
+
+Host: 13th Gen Intel(R) Core(TM) i5-13450HX, 16 cores, 11G,  Windows 11 , 64 bit Build 26100 (10.0.26100.9974)
+Time: Sat Dec 19 20:10:26 2026 SE Asia Standard Time elapsed time: 0.009066 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000001ed24b562c0):  JavaThread "Unknown thread" [_thread_in_vm, id=29088, stack(0x000000a1b1700000,0x000000a1b1800000) (1024K)]
+
+Stack: [0x000000a1b1700000,0x000000a1b1800000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x7af5e9]  (no source info available)
+V  [jvm.dll+0x77946d]  (no source info available)
+V  [jvm.dll+0x9fbffd]  (no source info available)
+V  [jvm.dll+0x9fe5f1]  (no source info available)
+V  [jvm.dll+0x9fed03]  (no source info available)
+V  [jvm.dll+0x2ff876]  (no source info available)
+V  [jvm.dll+0x7ab7a5]  (no source info available)
+V  [jvm.dll+0x79e867]  (no source info available)
+V  [jvm.dll+0x3fa808]  (no source info available)
+V  [jvm.dll+0x402776]  (no source info available)
+V  [jvm.dll+0x3eeede]  (no source info available)
+V  [jvm.dll+0x3ef198]  (no source info available)
+V  [jvm.dll+0x3c5fe5]  (no source info available)
+V  [jvm.dll+0x3c6c6e]  (no source info available)
+V  [jvm.dll+0x9c2c94]  (no source info available)
+V  [jvm.dll+0x45f622]  (no source info available)
+V  [jvm.dll+0x9a69f2]  (no source info available)
+V  [jvm.dll+0x5005d1]  (no source info available)
+V  [jvm.dll+0x501ec1]  (no source info available)
+C  [jli.dll+0x5406]  (no source info available)
+C  [ucrtbase.dll+0x2cd30]  (no source info available)
+C  [KERNEL32.DLL+0x2dda7]  (no source info available)
+C  [ntdll.dll+0xc9c5c]  (no source info available)
+
+Lock stack of current Java thread (top to bottom):
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007ffa0aaec108, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+Total: 0
+
+Other Threads:
+  0x000001ed270a9b30 WorkerThread "GC Thread#0"                     [id=3144, stack(0x000000a1b1800000,0x000000a1b1900000) (1024K)]
+  0x000001ed270bd430 ConcurrentGCThread "G1 Main Marker"            [id=4804, stack(0x000000a1b1900000,0x000000a1b1a00000) (1024K)]
+  0x000001ed270bfee0 WorkerThread "G1 Conc#0"                       [id=24588, stack(0x000000a1b1a00000,0x000000a1b1b00000) (1024K)]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffa0a10aeea]
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00007ffa0ab75188] Heap_lock - owner thread: 0x000001ed24b562c0
+
+Heap address: 0x0000000744800000, size: 3000 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+Narrow klass pointer bits 32, Max shift 3
+Narrow klass base: 0xffffffffffffffff, Narrow klass shift: -1
+Encoding Range: [0xffffffffffffffff - 0x000000007fffffff), (2147483648 bytes)
+Klass Range:    [0x0000000000000000 - 0x0000000000000000), (0 bytes)
+Klass ID Range:  [4294967295 - 0) (1)
+No protection zone.
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 4 size 8 Array Of Cards #cards 16 size 48 Howl #buckets 8 coarsen threshold 3686 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 4096
+
+Heap:
+ garbage-first heap   total reserved 3072000K, committed 0K, used 0K [0x0000000744800000, 0x0000000800000000)
+  region size 2048K, 0 young (0K), 0 survivors (0K)
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, TAMS=top-at-mark-start, PB=parsable bottom
+
+Card table byte_map: [0x000001ed3a490000,0x000001ed3aa70000] _byte_map_base: 0x000001ed36a6c000
+
+Marking Bits: (CMBitMap*) 0x000001ed270aa2c0
+ Bits: [0x000001ed3aa70000, 0x000001ed3d950000)
+
+GC Heap Usage History (0 events):
+No events
+
+Metaspace Usage History (0 events):
+No events
+
+Dll operation events (2 events):
+Event: 0.005 Attempting to load shared library C:\Users\LENOVO LOQ\.antigravity-ide\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64\bin\java.dll
+Event: 0.006 Loaded shared library C:\Users\LENOVO LOQ\.antigravity-ide\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64\bin\java.dll
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+0x00007ff68abc0000 - 0x00007ff68abce000 	C:\Users\LENOVO LOQ\.antigravity-ide\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64\bin\java.exe
+0x00007ffabd010000 - 0x00007ffabd27c000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ffabb650000 - 0x00007ffabb71b000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ffaba260000 - 0x00007ffaba669000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ffaba8f0000 - 0x00007ffabaa3c000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ffa59790000 - 0x00007ffa597ae000 	C:\Users\LENOVO LOQ\.antigravity-ide\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64\bin\VCRUNTIME140.dll
+0x00007ffa59860000 - 0x00007ffa59876000 	C:\Users\LENOVO LOQ\.antigravity-ide\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64\bin\jli.dll
+0x00007ffabacd0000 - 0x00007ffabaeae000 	C:\WINDOWS\System32\USER32.dll
+0x00007ffabaca0000 - 0x00007ffabacc7000 	C:\WINDOWS\System32\win32u.dll
+0x00007ffa9f2d0000 - 0x00007ffa9f561000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.9818_none_3e071914e3359bdd\COMCTL32.dll
+0x00007ffabcbf0000 - 0x00007ffabcc1b000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ffabc380000 - 0x00007ffabc429000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ffaba670000 - 0x00007ffaba799000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ffaba1b0000 - 0x00007ffaba253000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ffabb720000 - 0x00007ffabb751000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007ffa89650000 - 0x00007ffa8965c000 	C:\Users\LENOVO LOQ\.antigravity-ide\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64\bin\vcruntime140_1.dll
+0x00007ffa3ce70000 - 0x00007ffa3cefd000 	C:\Users\LENOVO LOQ\.antigravity-ide\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64\bin\msvcp140.dll
+0x00007ffa09d30000 - 0x00007ffa0ac67000 	C:\Users\LENOVO LOQ\.antigravity-ide\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64\bin\server\jvm.dll
+0x00007ffabc2b0000 - 0x00007ffabc36c000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ffabaec0000 - 0x00007ffabaf68000 	C:\WINDOWS\System32\sechost.dll
+0x00007ffabb3a0000 - 0x00007ffabb4b8000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ffabc4c0000 - 0x00007ffabc540000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ffab8c70000 - 0x00007ffab8cce000 	C:\WINDOWS\SYSTEM32\POWRPROF.dll
+0x00007ffaadcd0000 - 0x00007ffaadcdb000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ffab6b60000 - 0x00007ffab6b96000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ffab8c50000 - 0x00007ffab8c65000 	C:\WINDOWS\SYSTEM32\UMPDC.dll
+0x00007ffab8ea0000 - 0x00007ffab8ebb000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ffa86fe0000 - 0x00007ffa86fea000 	C:\Users\LENOVO LOQ\.antigravity-ide\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64\bin\jimage.dll
+0x00007ffab7380000 - 0x00007ffab75cc000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007ffabcc20000 - 0x00007ffabcfc5000 	C:\WINDOWS\System32\combase.dll
+0x00007ffabb4c0000 - 0x00007ffabb59a000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ffab1920000 - 0x00007ffab195b000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007ffaba830000 - 0x00007ffaba8dc000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007ffa59770000 - 0x00007ffa5978e000 	C:\Users\LENOVO LOQ\.antigravity-ide\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64\bin\java.dll
+0x00007ffabb760000 - 0x00007ffabb8f9000 	C:\WINDOWS\System32\ole32.dll
+0x00007ffabb960000 - 0x00007ffabc110000 	C:\WINDOWS\System32\SHELL32.dll
+
+JVMTI agents: none
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Users\LENOVO LOQ\.antigravity-ide\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.9818_none_3e071914e3359bdd;C:\Users\LENOVO LOQ\.antigravity-ide\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64\bin\server
+
+VM Arguments:
+jvm_args: -XX:+ShowCodeDetailsInExceptionMessages 
+java_command: Main
+java_class_path (initial): D:\PROJECT-PBO-FIX\bin;d:\PROJECT-PBO-FIX\lib\mysql-connector-j-26.10.0.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 12                                        {product} {ergonomic}
+     uint ConcGCThreads                            = 3                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 13                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 2097152                                   {product} {ergonomic}
+   size_t InitialHeapSize                          = 197132288                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MarkStackSizeMax                         = 536870912                                 {product} {ergonomic}
+   size_t MaxHeapSize                              = 3145728000                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 2097152                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 7667712                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122028032                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122028032                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251723776                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+     bool ShowCodeDetailsInExceptionMessages       = true                                   {manageable} {command line}
+   size_t SoftMaxHeapSize                          = 3145728000                             {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+<release file has not been read>
+Environment Variables:
+PATH=C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\Git\cmd;D:\XAMPP\php;C:\ProgramData\ComposerSetup\bin;C:\Program Files\nodejs\;C:\Users\LENOVO LOQ\AppData\Local\Programs\Python\Python314\Scripts\;C:\Users\LENOVO LOQ\AppData\Local\Programs\Python\Python314\;C:\Users\LENOVO LOQ\AppData\Local\Microsoft\WindowsApps;C:\msys64\ucrt64\bin;C:\ProgramData\LENOVO LOQ\GitHubDesktop\bin;C:\Users\LENOVO LOQ\AppData\Local\GitHubDesktop\bin;C:\Users\LENOVO LOQ\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\LENOVO LOQ\AppData\Roaming\Composer\vendor\bin;C:\Users\LENOVO LOQ\AppData\Roaming\npm;C:\Users\LENOVO LOQ\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;D:\Programs\Antigravity IDE\bin;c:\Users\LENOVO LOQ\.antigravity-ide\extensions\vscjava.vscode-java-debug-0.60.1-universal\bundled\scripts\noConfigScripts
+USERNAME=LENOVO LOQ
+LANG=en_US.UTF-8
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 183 Stepping 1, GenuineIntel
+TMP=C:\Users\LENOVO~1\AppData\Local\Temp
+TEMP=C:\Users\LENOVO~1\AppData\Local\Temp
+
+
+
+
+Compilation memory statistics disabled.
+
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 26100 (10.0.26100.9974)
+OS uptime: 2 days 4:40 hours
+Hyper-V role detected
+
+CPU: total 16 (initial active 16) (8 cores per cpu, 2 threads per core) family 6 model 183 stepping 1 microcode 0x125, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, sha, fma, vzeroupper, clflush, clflushopt, clwb, hv, serialize, rdtscp, rdpid, fsrm, gfni, f16c, cet_ibt, cet_ss
+Processor Information for the first 16 processors :
+  Max Mhz: 2400, Current Mhz: 2400, Mhz Limit: 2400
+
+Memory: 4k page, system-wide physical 11995M (207M free)
+TotalPageFile size 17763M (AvailPageFile size 110M)
+current process WorkingSet (physical memory assigned to process): 14M, peak: 14M
+current process commit charge ("private bytes"): 71M, peak: 258M
+
+vm_info: OpenJDK 64-Bit Server VM (25.0.5.1+2-LTS) for windows-amd64 JRE (25.0.5.1+2-LTS), built on 2026-11-17T00:00:00Z with MS VC++ 17.12 (VS2022)
+
+END.

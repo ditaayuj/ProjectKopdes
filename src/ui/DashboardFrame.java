@@ -118,12 +118,33 @@ public class DashboardFrame extends JFrame {
 
     private void tampilkanHalaman(String namaMenu) {
         contentPanel.removeAll();
-        contentPanel.add(
-            buatHalaman(namaMenu.equals("Dashboard")
-                ? "Selamat Datang di KopDesMart"
-                : "Halaman " + namaMenu),
-            BorderLayout.CENTER
-        );
+
+        JPanel halaman;
+        switch (namaMenu) {
+            case "Kategori":
+                halaman = new KategoriPanel();
+                break;
+            case "Produk":
+                halaman = new ProdukPanel();
+                break;
+            case "Pemasok":
+                halaman = new PemasokPanel();
+                break;
+            case "Penerimaan Barang":
+                halaman = new PenerimaanPanel(pengguna);
+                break;
+            case "Informasi Stok":
+                halaman = new ProdukPanel(true);
+                break;
+            case "Dashboard":
+                halaman = buatHalaman("Selamat Datang di KopDesMart");
+                break;
+            default:
+                halaman = buatHalaman("Halaman " + namaMenu);
+                break;
+        }
+
+        contentPanel.add(halaman, BorderLayout.CENTER);
         contentPanel.revalidate();
         contentPanel.repaint();
     }
