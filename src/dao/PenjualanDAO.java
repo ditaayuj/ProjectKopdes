@@ -171,7 +171,7 @@ public class PenjualanDAO {
 
     // Mengambil daftar produk yang stoknya > 0 untuk dipilih di halaman kasir.
     public List<KeranjangItem> getProdukTersedia() throws SQLException {
-        String sql = "SELECT id_produk, nama_produk, satuan, harga_jual, stok FROM produk WHERE stok > 0 ORDER BY nama_produk ASC";
+        String sql = "SELECT id_produk, nama_produk, satuan, harga_jual, stok FROM produk WHERE stok > 0 AND status_aktif = 1 ORDER BY nama_produk ASC";
         List<KeranjangItem> list = new ArrayList<>();
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
