@@ -116,6 +116,23 @@ public class DashboardFrame extends JFrame {
                 halaman = buatHalaman("Selamat Datang di KopDesMart");
                 break;
 
+            case "Pengguna":
+            case "Anggota":
+                halaman = bukaPanelLain(namaMenu);
+                break;
+
+            case "Kategori":
+                halaman = new KategoriPanel();
+                break;
+
+            case "Produk":
+                halaman = new ProdukPanel();
+                break;
+
+            case "Pemasok":
+                halaman = new PemasokPanel();
+                break;
+
             case "Kasir":
                 halaman = new KasirPanel(pengguna);
                 break;
@@ -124,12 +141,20 @@ public class DashboardFrame extends JFrame {
                 halaman = new RiwayatPenjualanPanel();
                 break;
 
+            case "Penerimaan Barang":
+                halaman = new PenerimaanPanel(pengguna);
+                break;
+
             case "Laporan":
                 halaman = new LaporanPanel();
                 break;
 
+            case "Informasi Stok":
+                halaman = new ProdukPanel(true);
+                break;
+
             default:
-                halaman = bukaPanelLain(namaMenu);
+                halaman = buatHalaman("Halaman " + namaMenu);
                 break;
         }
 
@@ -140,40 +165,9 @@ public class DashboardFrame extends JFrame {
     }
 
     private JPanel bukaPanelLain(String namaMenu) {
-        String namaKelas;
-
-        switch (namaMenu) {
-            case "Pengguna":
-                namaKelas = "PenggunaPanel";
-                break;
-
-            case "Anggota":
-                namaKelas = "AnggotaPanel";
-                break;
-
-            case "Kategori":
-                namaKelas = "KategoriPanel";
-                break;
-
-            case "Produk":
-                namaKelas = "ProdukPanel";
-                break;
-
-            case "Pemasok":
-                namaKelas = "PemasokPanel";
-                break;
-
-            case "Penerimaan Barang":
-                namaKelas = "PenerimaanBarangPanel";
-                break;
-
-            case "Informasi Stok":
-                namaKelas = "InformasiStokPanel";
-                break;
-
-            default:
-                return buatHalaman("Halaman " + namaMenu);
-        }
+        String namaKelas = namaMenu.equals("Pengguna")
+                ? "PenggunaPanel"
+                : "AnggotaPanel";
 
         try {
             Class<?> kelas = Class.forName("ui." + namaKelas);

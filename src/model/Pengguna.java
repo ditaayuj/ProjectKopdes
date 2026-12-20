@@ -9,7 +9,7 @@ public class Pengguna {
 
     public Pengguna() {}
 
-    public Pengguna (int idPengguna, String nama, String username, String Password, String role){
+    public Pengguna (int idPengguna, String nama, String username, String password, String role){
         this.idPengguna = idPengguna;
         this.nama = nama;
         this.username = username;
