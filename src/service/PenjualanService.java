@@ -1,20 +1,19 @@
 package service;
 
 import dao.PenjualanDAO;
-import model.DetailPenjualan;
-import model.KeranjangItem;
-import model.Penjualan;
-import model.TransaksiPenjualan;
-
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import model.DetailPenjualan;
+import model.KeranjangItem;
+import model.Penjualan;
+import model.TransaksiPenjualan;
 
-// Service untuk mengelola alur bisnis kasir: keranjang, validasi, dan penyimpanan transaksi.
 public class PenjualanService {
+
     private final PenjualanDAO penjualanDAO;
     private final List<KeranjangItem> keranjang;
 
@@ -31,23 +30,32 @@ public class PenjualanService {
         return keranjang;
     }
 
-    public void tambahKeKeranjang(KeranjangItem produk, int qty) {
-        if (produk == null || qty <= 0) {
+    public void tambahKeKeranjang(KeranjangItem produk, BigDecimal qty) {
+        if (produk == null || qty == null || qty.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Produk tidak valid atau kuantitas harus lebih dari 0.");
         }
+
         for (KeranjangItem item : keranjang) {
             if (item.getIdProduk() == produk.getIdProduk()) {
-                int qtyBaru = item.getQty() + qty;
-                if (qtyBaru > item.getStokTersedia()) {
-                    throw new IllegalArgumentException("Stok tidak mencukupi. Tersedia: " + item.getStokTersedia());
+                BigDecimal qtyBaru = item.getQty().add(qty);
+
+                if (qtyBaru.compareTo(item.getStokTersedia()) > 0) {
+                    throw new IllegalArgumentException(
+                            "Stok tidak mencukupi. Tersedia: " + item.getStokTersedia()
+                    );
                 }
+
                 item.setQty(qtyBaru);
                 return;
             }
         }
-        if (qty > produk.getStokTersedia()) {
-            throw new IllegalArgumentException("Stok tidak mencukupi. Tersedia: " + produk.getStokTersedia());
+
+        if (qty.compareTo(produk.getStokTersedia()) > 0) {
+            throw new IllegalArgumentException(
+                    "Stok tidak mencukupi. Tersedia: " + produk.getStokTersedia()
+            );
         }
+
         keranjang.add(new KeranjangItem(
                 produk.getIdProduk(),
                 produk.getNamaProduk(),
@@ -70,19 +78,24 @@ public class PenjualanService {
 
     public BigDecimal hitungTotalKeranjang() {
         BigDecimal total = BigDecimal.ZERO;
+
         for (KeranjangItem item : keranjang) {
             total = total.add(item.getSubtotal());
         }
+
         return total;
     }
 
-    // Memproses transaksi penjualan, memvalidasi via TransaksiPenjualan,
-    // menyimpan ke DB, dan mengembalikan StrukPenjualan siap cetak.
     public StrukPenjualan prosesCheckout(int idPengguna, String namaKasir,
                                          Integer idAnggota, String namaAnggota,
                                          BigDecimal uangBayar) throws SQLException {
+
         if (keranjang.isEmpty()) {
             throw new IllegalArgumentException("Keranjang belanja masih kosong.");
+        }
+
+        if (uangBayar == null || uangBayar.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Nominal pembayaran tidak valid.");
         }
 
         Penjualan penjualan = new Penjualan();
@@ -95,6 +108,7 @@ public class PenjualanService {
         penjualan.setUangBayar(uangBayar);
 
         List<DetailPenjualan> details = new ArrayList<>();
+
         for (KeranjangItem item : keranjang) {
             details.add(new DetailPenjualan(
                     item.getIdProduk(),
@@ -107,20 +121,26 @@ public class PenjualanService {
 
         TransaksiPenjualan transaksi = new TransaksiPenjualan(penjualan, details);
         transaksi.hitungTotal();
-        transaksi.hitungKembalian();
 
         if (!transaksi.validasi()) {
-            throw new IllegalArgumentException("Pembayaran kurang dari total atau data transaksi tidak valid.");
+            throw new IllegalArgumentException(
+                    "Pembayaran kurang dari total atau data transaksi tidak valid."
+            );
         }
 
-        penjualanDAO.simpanPenjualan(penjualan, details);
+        boolean berhasil = penjualanDAO.simpanPenjualan(penjualan, details);
+
+        if (!berhasil) {
+            throw new SQLException("Transaksi gagal disimpan.");
+        }
+
         keranjang.clear();
 
         return new StrukPenjualan(penjualan, details);
     }
 
     private String generateNoTransaksi() {
-        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
-        return "TRX-" + LocalDateTime.now().format(fmt);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS");
+        return "TRX-" + LocalDateTime.now().format(formatter);
     }
 }

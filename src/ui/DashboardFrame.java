@@ -1,19 +1,19 @@
 package ui;
 
-import model.Pengguna;
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
+import model.Pengguna;
 
 public class DashboardFrame extends JFrame {
 
-    private Pengguna pengguna;
+    private final Pengguna pengguna;
     private JPanel contentPanel;
 
     public DashboardFrame(Pengguna pengguna) {
         this.pengguna = pengguna;
 
         setTitle("KopDesMart - Dashboard");
-        setSize(900, 600);
+        setSize(1000, 650);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
@@ -27,7 +27,7 @@ public class DashboardFrame extends JFrame {
         title.setFont(new Font("Arial", Font.BOLD, 22));
 
         JLabel infoPengguna = new JLabel(
-            pengguna.getNama() + " | " + pengguna.getRole()
+                pengguna.getNama() + " | " + pengguna.getRole()
         );
         infoPengguna.setForeground(Color.WHITE);
 
@@ -49,9 +49,7 @@ public class DashboardFrame extends JFrame {
 
         tambahMenu(sidebar, "Dashboard");
 
-        String role = pengguna.getRole();
-
-        switch (role) {
+        switch (pengguna.getRole()) {
             case "Admin":
                 tambahMenu(sidebar, "Pengguna");
                 tambahMenu(sidebar, "Anggota");
@@ -88,8 +86,10 @@ public class DashboardFrame extends JFrame {
 
         contentPanel = new JPanel(new BorderLayout());
         contentPanel.setBackground(Color.WHITE);
-        contentPanel.add(buatHalaman("Selamat Datang di KopDesMart"),
-                BorderLayout.CENTER);
+        contentPanel.add(
+                buatHalaman("Selamat Datang di KopDesMart"),
+                BorderLayout.CENTER
+        );
 
         add(header, BorderLayout.NORTH);
         add(sidebar, BorderLayout.WEST);
@@ -108,32 +108,115 @@ public class DashboardFrame extends JFrame {
         sidebar.add(Box.createVerticalStrut(8));
     }
 
-    private JPanel buatHalaman(String teks) {
-        JPanel panel = new JPanel(new GridBagLayout());
-        JLabel label = new JLabel(teks);
-        label.setFont(new Font("Arial", Font.BOLD, 22));
-        panel.add(label);
-        return panel;
-    }
-
     private void tampilkanHalaman(String namaMenu) {
+        JPanel halaman;
+
+        switch (namaMenu) {
+            case "Dashboard":
+                halaman = buatHalaman("Selamat Datang di KopDesMart");
+                break;
+
+            case "Kasir":
+                halaman = new KasirPanel(pengguna);
+                break;
+
+            case "Riwayat Penjualan":
+                halaman = new RiwayatPenjualanPanel();
+                break;
+
+            case "Laporan":
+                halaman = new LaporanPanel();
+                break;
+
+            default:
+                halaman = bukaPanelLain(namaMenu);
+                break;
+        }
+
         contentPanel.removeAll();
-        contentPanel.add(
-            buatHalaman(namaMenu.equals("Dashboard")
-                ? "Selamat Datang di KopDesMart"
-                : "Halaman " + namaMenu),
-            BorderLayout.CENTER
-        );
+        contentPanel.add(halaman, BorderLayout.CENTER);
         contentPanel.revalidate();
         contentPanel.repaint();
     }
 
+    private JPanel bukaPanelLain(String namaMenu) {
+        String namaKelas;
+
+        switch (namaMenu) {
+            case "Pengguna":
+                namaKelas = "PenggunaPanel";
+                break;
+
+            case "Anggota":
+                namaKelas = "AnggotaPanel";
+                break;
+
+            case "Kategori":
+                namaKelas = "KategoriPanel";
+                break;
+
+            case "Produk":
+                namaKelas = "ProdukPanel";
+                break;
+
+            case "Pemasok":
+                namaKelas = "PemasokPanel";
+                break;
+
+            case "Penerimaan Barang":
+                namaKelas = "PenerimaanBarangPanel";
+                break;
+
+            case "Informasi Stok":
+                namaKelas = "InformasiStokPanel";
+                break;
+
+            default:
+                return buatHalaman("Halaman " + namaMenu);
+        }
+
+        try {
+            Class<?> kelas = Class.forName("ui." + namaKelas);
+
+            try {
+                Object objek = kelas.getConstructor(Pengguna.class)
+                        .newInstance(pengguna);
+
+                if (objek instanceof JPanel) {
+                    return (JPanel) objek;
+                }
+
+            } catch (NoSuchMethodException ex) {
+                Object objek = kelas.getConstructor().newInstance();
+
+                if (objek instanceof JPanel) {
+                    return (JPanel) objek;
+                }
+            }
+
+        } catch (Exception ex) {
+            return buatHalaman("Panel " + namaMenu + " belum tersedia.");
+        }
+
+        return buatHalaman("Panel " + namaMenu + " belum tersedia.");
+    }
+
+    private JPanel buatHalaman(String teks) {
+        JPanel panel = new JPanel(new GridBagLayout());
+        JLabel label = new JLabel(teks);
+
+        label.setFont(new Font("Arial", Font.BOLD, 22));
+        panel.add(label);
+
+        return panel;
+    }
+
     private void logout() {
         int pilihan = JOptionPane.showConfirmDialog(
-            this,
-            "Apakah kamu yakin ingin logout?",
-            "Konfirmasi Logout",
-            JOptionPane.YES_NO_OPTION
+                this,
+                "Apakah kamu yakin ingin logout?",
+                "Konfirmasi Logout",
+                JOptionPane.YES_NO_OPTION
         );
 
         if (pilihan == JOptionPane.YES_OPTION) {

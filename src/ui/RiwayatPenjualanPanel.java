@@ -1,11 +1,5 @@
 package ui;
 
-import model.DetailPenjualan;
-import model.Penjualan;
-import service.LaporanService;
-
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
@@ -13,8 +7,12 @@ import java.text.DecimalFormatSymbols;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import model.DetailPenjualan;
+import model.Penjualan;
+import service.LaporanService;
 
-// Halaman Riwayat Penjualan untuk melihat daftar transaksi dan detail itemnya.
 public class RiwayatPenjualanPanel extends JPanel {
     private static final Color PRIMARY_GREEN = new Color(35, 75, 55);
     private static final Color LIGHT_GRAY = new Color(240, 240, 240);
@@ -32,6 +30,7 @@ public class RiwayatPenjualanPanel extends JPanel {
 
     public RiwayatPenjualanPanel() {
         this.laporanService = new LaporanService();
+
         setLayout(new BorderLayout(15, 15));
         setBackground(Color.WHITE);
         setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
@@ -46,11 +45,12 @@ public class RiwayatPenjualanPanel extends JPanel {
         title.setForeground(PRIMARY_GREEN);
         add(title, BorderLayout.NORTH);
 
-        // Filter tanggal
         JPanel filterPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 8));
         filterPanel.setBackground(LIGHT_GRAY);
+
         startDateField = new JTextField(LocalDate.now().withDayOfMonth(1).toString(), 10);
         endDateField = new JTextField(LocalDate.now().toString(), 10);
+
         cariBtn = new JButton("Filter");
         cariBtn.setBackground(PRIMARY_GREEN);
         cariBtn.setForeground(Color.WHITE);
@@ -66,13 +66,23 @@ public class RiwayatPenjualanPanel extends JPanel {
         filterPanel.add(cariBtn);
         filterPanel.add(detailBtn);
 
-        String[] kolom = {"No. Transaksi", "Tanggal", "Kasir", "Pelanggan", "Total", "Bayar", "Kembalian"};
+        String[] kolom = {
+                "No. Transaksi",
+                "Tanggal",
+                "Kasir",
+                "Pelanggan",
+                "Total",
+                "Bayar",
+                "Kembalian"
+        };
+
         tableModel = new DefaultTableModel(kolom, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
             }
         };
+
         riwayatTable = new JTable(tableModel);
         riwayatTable.setRowHeight(24);
         riwayatTable.setFont(new Font("Arial", Font.PLAIN, 13));
@@ -81,6 +91,7 @@ public class RiwayatPenjualanPanel extends JPanel {
         centerPanel.setBackground(Color.WHITE);
         centerPanel.add(filterPanel, BorderLayout.NORTH);
         centerPanel.add(new JScrollPane(riwayatTable), BorderLayout.CENTER);
+
         add(centerPanel, BorderLayout.CENTER);
 
         cariBtn.addActionListener(e -> muatRiwayat());
@@ -90,11 +101,22 @@ public class RiwayatPenjualanPanel extends JPanel {
     private void muatRiwayat() {
         LocalDate start;
         LocalDate end;
+
         try {
             start = LocalDate.parse(startDateField.getText().trim());
             end = LocalDate.parse(endDateField.getText().trim());
+
+            if (start.isAfter(end)) {
+                throw new IllegalArgumentException();
+            }
+
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Format tanggal harus YYYY-MM-DD.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Tanggal tidak valid atau tanggal awal melewati tanggal akhir.",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
             return;
         }
 
@@ -104,11 +126,18 @@ public class RiwayatPenjualanPanel extends JPanel {
 
     private void lihatDetail() {
         int row = riwayatTable.getSelectedRow();
+
         if (row < 0 || daftarPenjualan == null) {
-            JOptionPane.showMessageDialog(this, "Pilih salah satu transaksi terlebih dahulu.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Pilih salah satu transaksi terlebih dahulu.",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
             return;
         }
-        Penjualan selected = daftarPenjualan.get(row);
+
+        Penjualan selected = daftarPenjualan.get(riwayatTable.convertRowIndexToModel(row));
         new DetailThread(selected).start();
     }
 
@@ -125,10 +154,12 @@ public class RiwayatPenjualanPanel extends JPanel {
         public void run() {
             try {
                 List<Penjualan> hasil = laporanService.getRiwayatPenjualan(start, end);
+
                 SwingUtilities.invokeLater(() -> {
                     cariBtn.setEnabled(true);
                     daftarPenjualan = hasil;
                     tableModel.setRowCount(0);
+
                     for (Penjualan p : daftarPenjualan) {
                         tableModel.addRow(new Object[]{
                                 p.getNoTransaksi(),
@@ -141,11 +172,17 @@ public class RiwayatPenjualanPanel extends JPanel {
                         });
                     }
                 });
+
             } catch (Exception ex) {
                 SwingUtilities.invokeLater(() -> {
                     cariBtn.setEnabled(true);
-                    JOptionPane.showMessageDialog(RiwayatPenjualanPanel.this,
-                            "Gagal memuat riwayat: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+
+                    JOptionPane.showMessageDialog(
+                            RiwayatPenjualanPanel.this,
+                            "Gagal memuat riwayat: " + ex.getMessage(),
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE
+                    );
                 });
             }
         }
@@ -161,22 +198,45 @@ public class RiwayatPenjualanPanel extends JPanel {
         @Override
         public void run() {
             try {
-                List<DetailPenjualan> details = laporanService.getDetailPenjualan(selected.getIdPenjualan());
+                List<DetailPenjualan> details =
+                        laporanService.getDetailPenjualan(selected.getIdPenjualan());
+
                 StringBuilder sb = new StringBuilder();
-                sb.append("Detail Transaksi: ").append(selected.getNoTransaksi()).append("\n\n");
-                for (DetailPenjualan d : details) {
-                    sb.append(String.format("- %s (%d %s x %s) = %s\n",
-                            d.getNamaProduk(), d.getQty(), d.getSatuan(),
-                            formatRupiah(d.getHargaJual()), formatRupiah(d.getSubtotal())));
+                sb.append("Detail Transaksi: ")
+                        .append(selected.getNoTransaksi())
+                        .append("\n\n");
+
+                for (DetailPenjualan detail : details) {
+                    sb.append("- ")
+                            .append(detail.getNamaProduk())
+                            .append(" (")
+                            .append(formatQty(detail.getQty()))
+                            .append(" ")
+                            .append(detail.getSatuan())
+                            .append(" x ")
+                            .append(formatRupiah(detail.getHargaJual()))
+                            .append(") = ")
+                            .append(formatRupiah(detail.getSubtotal()))
+                            .append("\n");
                 }
+
                 SwingUtilities.invokeLater(() ->
-                        JOptionPane.showMessageDialog(RiwayatPenjualanPanel.this,
-                                sb.toString(), "Detail Penjualan", JOptionPane.INFORMATION_MESSAGE)
+                        JOptionPane.showMessageDialog(
+                                RiwayatPenjualanPanel.this,
+                                sb.toString(),
+                                "Detail Penjualan",
+                                JOptionPane.INFORMATION_MESSAGE
+                        )
                 );
+
             } catch (Exception ex) {
                 SwingUtilities.invokeLater(() ->
-                        JOptionPane.showMessageDialog(RiwayatPenjualanPanel.this,
-                                "Gagal memuat detail: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE)
+                        JOptionPane.showMessageDialog(
+                                RiwayatPenjualanPanel.this,
+                                "Gagal memuat detail: " + ex.getMessage(),
+                                "Error",
+                                JOptionPane.ERROR_MESSAGE
+                        )
                 );
             }
         }
@@ -186,9 +246,15 @@ public class RiwayatPenjualanPanel extends JPanel {
         if (nominal == null) {
             return "Rp 0";
         }
+
         DecimalFormatSymbols symbols = new DecimalFormatSymbols();
         symbols.setGroupingSeparator('.');
         symbols.setDecimalSeparator(',');
+
         return "Rp " + new DecimalFormat("#,##0", symbols).format(nominal);
+    }
+
+    private String formatQty(BigDecimal qty) {
+        return qty.stripTrailingZeros().toPlainString();
     }
 }

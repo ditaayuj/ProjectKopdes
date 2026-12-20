@@ -1,21 +1,19 @@
 package ui;
 
 import dao.AnggotaDAO;
+import java.awt.*;
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.List;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import model.Anggota;
 import model.KeranjangItem;
 import model.Pengguna;
 import service.PenjualanService;
 import service.StrukPenjualan;
 
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
-import java.awt.*;
-import java.math.BigDecimal;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.List;
-
-// Halaman Kasir untuk transaksi penjualan, keranjang belanja, pembayaran, dan cetak struk.
 public class KasirPanel extends JPanel {
     private static final Color PRIMARY_GREEN = new Color(35, 75, 55);
     private static final Color LIGHT_GRAY = new Color(240, 240, 240);
@@ -50,22 +48,28 @@ public class KasirPanel extends JPanel {
     }
 
     private void initComponents() {
-        // Header
         JLabel title = new JLabel("Transaksi Kasir");
         title.setFont(new Font("Arial", Font.BOLD, 20));
         title.setForeground(PRIMARY_GREEN);
         add(title, BorderLayout.NORTH);
 
-        // Panel Input Atas (Pilih Produk & Anggota)
         JPanel topPanel = new JPanel(new GridBagLayout());
         topPanel.setBackground(LIGHT_GRAY);
         topPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(5, 5, 5, 5);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
         produkCombo = new JComboBox<>();
-        qtySpinner = new JSpinner(new SpinnerNumberModel(1, 1, 1000, 1));
+
+        qtySpinner = new JSpinner(new SpinnerNumberModel(
+                new BigDecimal("1.00"),
+                new BigDecimal("0.01"),
+                new BigDecimal("10000.00"),
+                new BigDecimal("0.50")
+        ));
+
         tambahBtn = new JButton("Tambah ke Keranjang");
         tambahBtn.setBackground(PRIMARY_GREEN);
         tambahBtn.setForeground(Color.WHITE);
@@ -73,45 +77,58 @@ public class KasirPanel extends JPanel {
 
         anggotaCombo = new JComboBox<>();
 
-        gbc.gridx = 0; gbc.gridy = 0;
+        gbc.gridx = 0;
+        gbc.gridy = 0;
         topPanel.add(new JLabel("Produk:"), gbc);
-        gbc.gridx = 1; gbc.weightx = 1.0;
+
+        gbc.gridx = 1;
+        gbc.weightx = 1.0;
         topPanel.add(produkCombo, gbc);
-        gbc.gridx = 2; gbc.weightx = 0;
+
+        gbc.gridx = 2;
+        gbc.weightx = 0;
         topPanel.add(new JLabel("Qty:"), gbc);
+
         gbc.gridx = 3;
         topPanel.add(qtySpinner, gbc);
+
         gbc.gridx = 4;
         topPanel.add(tambahBtn, gbc);
 
-        gbc.gridx = 0; gbc.gridy = 1;
+        gbc.gridx = 0;
+        gbc.gridy = 1;
         topPanel.add(new JLabel("Anggota:"), gbc);
-        gbc.gridx = 1; gbc.gridwidth = 4;
+
+        gbc.gridx = 1;
+        gbc.gridwidth = 4;
         topPanel.add(anggotaCombo, gbc);
 
-        // Tabel Keranjang
         String[] kolom = {"Produk", "Satuan", "Harga", "Qty", "Subtotal"};
+
         tableModel = new DefaultTableModel(kolom, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
             }
         };
+
         keranjangTable = new JTable(tableModel);
         keranjangTable.setRowHeight(24);
         keranjangTable.setFont(new Font("Arial", Font.PLAIN, 13));
+
         JScrollPane scrollPane = new JScrollPane(keranjangTable);
 
         JPanel centerPanel = new JPanel(new BorderLayout(10, 10));
         centerPanel.setBackground(Color.WHITE);
         centerPanel.add(topPanel, BorderLayout.NORTH);
         centerPanel.add(scrollPane, BorderLayout.CENTER);
+
         add(centerPanel, BorderLayout.CENTER);
 
-        // Panel Pembayaran Bawah
         JPanel bottomPanel = new JPanel(new GridBagLayout());
         bottomPanel.setBackground(LIGHT_GRAY);
         bottomPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
         GridBagConstraints bgbc = new GridBagConstraints();
         bgbc.insets = new Insets(5, 8, 5, 8);
         bgbc.fill = GridBagConstraints.HORIZONTAL;
@@ -121,6 +138,7 @@ public class KasirPanel extends JPanel {
         totalLabel.setForeground(PRIMARY_GREEN);
 
         bayarField = new JTextField(12);
+
         kembalianLabel = new JLabel("Kembalian: Rp 0");
         kembalianLabel.setFont(new Font("Arial", Font.BOLD, 14));
 
@@ -133,23 +151,31 @@ public class KasirPanel extends JPanel {
         prosesBtn.setFont(new Font("Arial", Font.BOLD, 13));
         prosesBtn.setFocusPainted(false);
 
-        bgbc.gridx = 0; bgbc.gridy = 0; bgbc.weightx = 1.0;
+        bgbc.gridx = 0;
+        bgbc.gridy = 0;
+        bgbc.weightx = 1.0;
         bottomPanel.add(totalLabel, bgbc);
-        bgbc.gridx = 1; bgbc.weightx = 0;
+
+        bgbc.gridx = 1;
+        bgbc.weightx = 0;
         bottomPanel.add(new JLabel("Uang Bayar:"), bgbc);
+
         bgbc.gridx = 2;
         bottomPanel.add(bayarField, bgbc);
+
         bgbc.gridx = 3;
         bottomPanel.add(kembalianLabel, bgbc);
 
-        bgbc.gridx = 0; bgbc.gridy = 1;
+        bgbc.gridx = 0;
+        bgbc.gridy = 1;
         bottomPanel.add(hapusBtn, bgbc);
-        bgbc.gridx = 2; bgbc.gridwidth = 2;
+
+        bgbc.gridx = 2;
+        bgbc.gridwidth = 2;
         bottomPanel.add(prosesBtn, bgbc);
 
         add(bottomPanel, BorderLayout.SOUTH);
 
-        // Event Listeners
         tambahBtn.addActionListener(e -> tambahItem());
         hapusBtn.addActionListener(e -> hapusItem());
         prosesBtn.addActionListener(e -> prosesTransaksi());
@@ -157,52 +183,74 @@ public class KasirPanel extends JPanel {
     }
 
     private void muatDataAwal() {
-        new Thread(new MuatDataTask()).start();
-    }
-
-    private class MuatDataTask implements Runnable {
-        @Override
-        public void run() {
+        new Thread(() -> {
             try {
                 List<KeranjangItem> produkList = penjualanService.getProdukTersedia();
                 List<Anggota> anggotaList = anggotaDAO.getAll();
+
                 SwingUtilities.invokeLater(() -> {
                     produkCombo.removeAllItems();
+
                     for (KeranjangItem item : produkList) {
                         produkCombo.addItem(new ProdukItem(item));
                     }
+
                     anggotaCombo.removeAllItems();
                     anggotaCombo.addItem(new AnggotaItem(null, "Pelanggan Umum"));
-                    for (Anggota a : anggotaList) {
-                        anggotaCombo.addItem(new AnggotaItem(a.getIdAnggota(), a.getNama()));
+
+                    for (Anggota anggota : anggotaList) {
+                        anggotaCombo.addItem(new AnggotaItem(
+                                anggota.getIdAnggota(),
+                                anggota.getNama()
+                        ));
                     }
                 });
+
             } catch (Exception ex) {
                 SwingUtilities.invokeLater(() ->
-                        JOptionPane.showMessageDialog(KasirPanel.this,
-                                "Gagal memuat data: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE)
+                        JOptionPane.showMessageDialog(
+                                KasirPanel.this,
+                                "Gagal memuat data: " + ex.getMessage(),
+                                "Error",
+                                JOptionPane.ERROR_MESSAGE
+                        )
                 );
             }
-        }
+        }).start();
     }
 
     private void tambahItem() {
         ProdukItem selected = (ProdukItem) produkCombo.getSelectedItem();
+
         if (selected == null) {
-            JOptionPane.showMessageDialog(this, "Tidak ada produk tersedia.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Tidak ada produk tersedia.",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
             return;
         }
-        int qty = (Integer) qtySpinner.getValue();
+
+        BigDecimal qty = (BigDecimal) qtySpinner.getValue();
+
         try {
             penjualanService.tambahKeKeranjang(selected.item, qty);
             refreshTabelKeranjang();
+
         } catch (IllegalArgumentException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(), "Peringatan", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(
+                    this,
+                    ex.getMessage(),
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
         }
     }
 
     private void hapusItem() {
         int row = keranjangTable.getSelectedRow();
+
         if (row >= 0) {
             penjualanService.hapusDariKeranjang(row);
             refreshTabelKeranjang();
@@ -211,58 +259,73 @@ public class KasirPanel extends JPanel {
 
     private void refreshTabelKeranjang() {
         tableModel.setRowCount(0);
+
         for (KeranjangItem item : penjualanService.getKeranjang()) {
             tableModel.addRow(new Object[]{
                     item.getNamaProduk(),
                     item.getSatuan(),
                     formatRupiah(item.getHargaJual()),
-                    item.getQty(),
+                    formatQty(item.getQty()),
                     formatRupiah(item.getSubtotal())
             });
         }
-        totalLabel.setText("Total: " + formatRupiah(penjualanService.hitungTotalKeranjang()));
+
+        totalLabel.setText("Total: " + formatRupiah(
+                penjualanService.hitungTotalKeranjang()
+        ));
+
         updateKembalian();
     }
 
     private void updateKembalian() {
         try {
-            BigDecimal bayar = new BigDecimal(bayarField.getText().trim());
-            BigDecimal kembalian = bayar.subtract(penjualanService.hitungTotalKeranjang());
-            kembalianLabel.setText("Kembalian: " + formatRupiah(kembalian.max(BigDecimal.ZERO)));
-        } catch (NumberFormatException ignored) {
+            BigDecimal bayar = parseNominal(bayarField.getText());
+            BigDecimal kembalian = bayar.subtract(
+                    penjualanService.hitungTotalKeranjang()
+            );
+
+            kembalianLabel.setText(
+                    "Kembalian: " + formatRupiah(kembalian.max(BigDecimal.ZERO))
+            );
+
+        } catch (NumberFormatException ex) {
             kembalianLabel.setText("Kembalian: Rp 0");
         }
     }
 
-    private String formatRupiah(BigDecimal nominal) {
-        if (nominal == null) {
-            return "Rp 0";
-        }
-        DecimalFormatSymbols symbols = new DecimalFormatSymbols();
-        symbols.setGroupingSeparator('.');
-        symbols.setDecimalSeparator(',');
-        return "Rp " + new DecimalFormat("#,##0", symbols).format(nominal);
-    }
-
     private void prosesTransaksi() {
         if (penjualanService.getKeranjang().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Keranjang masih kosong.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Keranjang masih kosong.",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
             return;
         }
 
         BigDecimal uangBayar;
+
         try {
-            uangBayar = new BigDecimal(bayarField.getText().trim());
+            uangBayar = parseNominal(bayarField.getText());
+
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this, "Masukkan nominal uang bayar yang valid.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Masukkan nominal uang bayar yang valid.",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
             return;
         }
 
         AnggotaItem anggota = (AnggotaItem) anggotaCombo.getSelectedItem();
+
         Integer idAnggota = anggota != null ? anggota.id : null;
         String namaAnggota = anggota != null ? anggota.nama : "Umum";
 
         prosesBtn.setEnabled(false);
+
         new CheckoutThread(idAnggota, namaAnggota, uangBayar).start();
     }
 
@@ -287,42 +350,87 @@ public class KasirPanel extends JPanel {
                         namaAnggota,
                         uangBayar
                 );
+
                 SwingUtilities.invokeLater(() -> {
                     prosesBtn.setEnabled(true);
-                    refreshTabelKeranjang();
                     bayarField.setText("");
+                    refreshTabelKeranjang();
                     muatDataAwal();
 
                     JTextArea area = new JTextArea(struk.cetak());
                     area.setFont(new Font("Monospaced", Font.PLAIN, 12));
                     area.setEditable(false);
-                    JOptionPane.showMessageDialog(KasirPanel.this,
-                            new JScrollPane(area), "Struk Penjualan", JOptionPane.INFORMATION_MESSAGE);
+
+                    JOptionPane.showMessageDialog(
+                            KasirPanel.this,
+                            new JScrollPane(area),
+                            "Struk Penjualan",
+                            JOptionPane.INFORMATION_MESSAGE
+                    );
                 });
+
             } catch (Exception ex) {
                 SwingUtilities.invokeLater(() -> {
                     prosesBtn.setEnabled(true);
-                    JOptionPane.showMessageDialog(KasirPanel.this,
-                            "Transaksi gagal: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+
+                    JOptionPane.showMessageDialog(
+                            KasirPanel.this,
+                            "Transaksi gagal: " + ex.getMessage(),
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE
+                    );
                 });
             }
         }
     }
 
+    private BigDecimal parseNominal(String teks) {
+        return new BigDecimal(teks.trim().replace(".", "").replace(",", "."));
+    }
+
+    private String formatRupiah(BigDecimal nominal) {
+        if (nominal == null) {
+            return "Rp 0";
+        }
+
+        DecimalFormatSymbols symbols = new DecimalFormatSymbols();
+        symbols.setGroupingSeparator('.');
+        symbols.setDecimalSeparator(',');
+
+        return "Rp " + new DecimalFormat("#,##0", symbols).format(nominal);
+    }
+
+    private static String formatQty(BigDecimal qty) {
+        return qty.stripTrailingZeros().toPlainString();
+    }
+
     private static class ProdukItem {
         final KeranjangItem item;
-        ProdukItem(KeranjangItem item) { this.item = item; }
+
+        ProdukItem(KeranjangItem item) {
+            this.item = item;
+        }
+
         @Override
         public String toString() {
-            return item.getNamaProduk() + " (Stok: " + item.getStokTersedia() + " " + item.getSatuan() + ")";
+            return item.getNamaProduk() + " (Stok: "
+                    + formatQty(item.getStokTersedia()) + " "
+                    + item.getSatuan() + ")";
         }
     }
 
     private static class AnggotaItem {
         final Integer id;
         final String nama;
-        AnggotaItem(Integer id, String nama) { this.id = id; this.nama = nama; }
+
+        AnggotaItem(Integer id, String nama) {
+            this.id = id;
+            this.nama = nama;
+        }
+
         @Override
-        public String toString() { return nama; }
+        public String toString() {
+            return nama;
+        }
     }
 }

@@ -2,32 +2,27 @@ package model;
 
 import java.math.BigDecimal;
 
-//Model rincian item pada transaksi penjualan (tabel detail_penjualan).
 public class DetailPenjualan {
     private int idDetailPenjualan;
     private int idPenjualan;
     private int idProduk;
-    private int qty;
+    private String namaProduk;
+    private String satuan;
+    private BigDecimal qty;
     private BigDecimal hargaJual;
     private BigDecimal subtotal;
 
-    // Field bantu untuk tampilan struk/riwayat
-    private String namaProduk;
-    private String satuan;
-
     public DetailPenjualan() {
-        this.hargaJual = BigDecimal.ZERO;
-        this.subtotal = BigDecimal.ZERO;
     }
 
     public DetailPenjualan(int idProduk, String namaProduk, String satuan,
-                           int qty, BigDecimal hargaJual) {
+                           BigDecimal qty, BigDecimal hargaJual) {
         this.idProduk = idProduk;
         this.namaProduk = namaProduk;
         this.satuan = satuan;
         this.qty = qty;
-        this.hargaJual = hargaJual != null ? hargaJual : BigDecimal.ZERO;
-        this.subtotal = this.hargaJual.multiply(BigDecimal.valueOf(qty));
+        this.hargaJual = hargaJual;
+        this.subtotal = hargaJual.multiply(qty);
     }
 
     public int getIdDetailPenjualan() {
@@ -54,32 +49,6 @@ public class DetailPenjualan {
         this.idProduk = idProduk;
     }
 
-    public int getQty() {
-        return qty;
-    }
-
-    public void setQty(int qty) {
-        this.qty = qty;
-        hitungSubtotal();
-    }
-
-    public BigDecimal getHargaJual() {
-        return hargaJual;
-    }
-
-    public void setHargaJual(BigDecimal hargaJual) {
-        this.hargaJual = hargaJual != null ? hargaJual : BigDecimal.ZERO;
-        hitungSubtotal();
-    }
-
-    public BigDecimal getSubtotal() {
-        return subtotal;
-    }
-
-    public void setSubtotal(BigDecimal subtotal) {
-        this.subtotal = subtotal != null ? subtotal : BigDecimal.ZERO;
-    }
-
     public String getNamaProduk() {
         return namaProduk;
     }
@@ -96,9 +65,30 @@ public class DetailPenjualan {
         this.satuan = satuan;
     }
 
-    private void hitungSubtotal() {
-        if (this.hargaJual != null) {
-            this.subtotal = this.hargaJual.multiply(BigDecimal.valueOf(this.qty));
+    public BigDecimal getQty() {
+        return qty;
+    }
+
+    public void setQty(BigDecimal qty) {
+        this.qty = qty;
+    }
+
+    public BigDecimal getHargaJual() {
+        return hargaJual;
+    }
+
+    public void setHargaJual(BigDecimal hargaJual) {
+        this.hargaJual = hargaJual;
+    }
+
+    public BigDecimal getSubtotal() {
+        if (subtotal == null && qty != null && hargaJual != null) {
+            subtotal = hargaJual.multiply(qty);
         }
+        return subtotal;
+    }
+
+    public void setSubtotal(BigDecimal subtotal) {
+        this.subtotal = subtotal;
     }
 }
