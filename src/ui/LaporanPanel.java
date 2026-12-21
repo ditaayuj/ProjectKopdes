@@ -16,11 +16,9 @@ import javax.swing.table.DefaultTableModel;
 import model.Penjualan;
 import service.LaporanPenjualan;
 import service.LaporanService;
+import util.Theme;
 
 public class LaporanPanel extends JPanel {
-    private static final Color PRIMARY_GREEN = new Color(35, 75, 55);
-    private static final Color LIGHT_GRAY = new Color(240, 240, 240);
-
     private final LaporanService laporanService;
 
     private final DateTimeFormatter dtFmt =
@@ -42,8 +40,8 @@ public class LaporanPanel extends JPanel {
         this.laporanService = new LaporanService();
 
         setLayout(new BorderLayout(15, 15));
-        setBackground(Color.WHITE);
-        setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+        setBackground(Theme.WARNA_BG_FORM);
+        setBorder(BorderFactory.createEmptyBorder(16, 20, 16, 20));
 
         initComponents();
         muatLaporan();
@@ -51,34 +49,42 @@ public class LaporanPanel extends JPanel {
 
     private void initComponents() {
         JLabel title = new JLabel("Laporan Penjualan");
-        title.setFont(new Font("Arial", Font.BOLD, 20));
-        title.setForeground(PRIMARY_GREEN);
+        title.setFont(Theme.FONT_JUDUL);
+        title.setForeground(Theme.WARNA_UTAMA);
         add(title, BorderLayout.NORTH);
 
-        JPanel filterPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 8));
-        filterPanel.setBackground(LIGHT_GRAY);
+        JPanel filterPanel = Theme.createCardPanel(10);
+        filterPanel.setLayout(new BorderLayout(8, 0));
 
         startDateField = new JTextField(
-                LocalDate.now().withDayOfMonth(1).toString(), 10
+                LocalDate.now().withDayOfMonth(1).toString(), 8
         );
+        endDateField = new JTextField(LocalDate.now().toString(), 8);
 
-        endDateField = new JTextField(LocalDate.now().toString(), 10);
-
-        tampilBtn = new JButton("Tampilkan Laporan");
-        tampilBtn.setBackground(PRIMARY_GREEN);
-        tampilBtn.setForeground(Color.WHITE);
-        tampilBtn.setFocusPainted(false);
+        tampilBtn = new JButton("Tampilkan");
+        Theme.styleButton(tampilBtn, Theme.WARNA_UTAMA, Theme.WARNA_PUTIH);
 
         cetakBtn = new JButton("Cetak Laporan");
-        eksporBtn = new JButton("Ekspor CSV");
+        Theme.styleButton(cetakBtn, Theme.WARNA_TOMBOL_UBAH, Theme.WARNA_PUTIH);
 
-        filterPanel.add(new JLabel("Dari (YYYY-MM-DD):"));
-        filterPanel.add(startDateField);
-        filterPanel.add(new JLabel("Sampai:"));
-        filterPanel.add(endDateField);
-        filterPanel.add(tampilBtn);
-        filterPanel.add(cetakBtn);
-        filterPanel.add(eksporBtn);
+        eksporBtn = new JButton("Ekspor CSV");
+        Theme.styleButton(eksporBtn, Theme.WARNA_SUKSES, Theme.WARNA_PUTIH);
+
+        JPanel kiriTanggal = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 2));
+        kiriTanggal.setBackground(Theme.WARNA_PUTIH);
+        kiriTanggal.add(new JLabel("Dari:"));
+        kiriTanggal.add(startDateField);
+        kiriTanggal.add(new JLabel("Sampai:"));
+        kiriTanggal.add(endDateField);
+
+        JPanel kananTombol = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 2));
+        kananTombol.setBackground(Theme.WARNA_PUTIH);
+        kananTombol.add(tampilBtn);
+        kananTombol.add(cetakBtn);
+        kananTombol.add(eksporBtn);
+
+        filterPanel.add(kiriTanggal, BorderLayout.WEST);
+        filterPanel.add(kananTombol, BorderLayout.EAST);
 
         String[] kolom = {
                 "No. Transaksi",
@@ -96,25 +102,29 @@ public class LaporanPanel extends JPanel {
         };
 
         laporanTable = new JTable(tableModel);
-        laporanTable.setRowHeight(24);
-        laporanTable.setFont(new Font("Arial", Font.PLAIN, 13));
+        Theme.styleTable(laporanTable);
 
-        JPanel centerPanel = new JPanel(new BorderLayout(10, 10));
-        centerPanel.setBackground(Color.WHITE);
+        JScrollPane scroll = new JScrollPane(laporanTable);
+        scroll.setBorder(BorderFactory.createLineBorder(Theme.WARNA_BORDER));
+        scroll.getViewport().setBackground(Theme.WARNA_PUTIH);
+
+        JPanel centerPanel = new JPanel(new BorderLayout(12, 12));
+        centerPanel.setBackground(Theme.WARNA_BG_FORM);
         centerPanel.add(filterPanel, BorderLayout.NORTH);
-        centerPanel.add(new JScrollPane(laporanTable), BorderLayout.CENTER);
+        centerPanel.add(scroll, BorderLayout.CENTER);
 
         add(centerPanel, BorderLayout.CENTER);
 
-        JPanel summaryPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 20, 10));
-        summaryPanel.setBackground(LIGHT_GRAY);
+        JPanel summaryPanel = Theme.createCardPanel(12);
+        summaryPanel.setLayout(new FlowLayout(FlowLayout.RIGHT, 20, 4));
 
         jumlahTransaksiLabel = new JLabel("Jumlah Transaksi: 0");
-        jumlahTransaksiLabel.setFont(new Font("Arial", Font.BOLD, 14));
+        jumlahTransaksiLabel.setFont(Theme.FONT_SUBJUDUL);
+        jumlahTransaksiLabel.setForeground(Theme.WARNA_TEKS);
 
         totalOmzetLabel = new JLabel("Total Omzet: Rp 0");
-        totalOmzetLabel.setFont(new Font("Arial", Font.BOLD, 16));
-        totalOmzetLabel.setForeground(PRIMARY_GREEN);
+        totalOmzetLabel.setFont(Theme.FONT_TOTAL);
+        totalOmzetLabel.setForeground(Theme.WARNA_UTAMA);
 
         summaryPanel.add(jumlahTransaksiLabel);
         summaryPanel.add(totalOmzetLabel);
@@ -139,7 +149,7 @@ public class LaporanPanel extends JPanel {
             }
 
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     "Tanggal tidak valid atau tanggal awal melewati tanggal akhir.",
                     "Peringatan",
@@ -212,7 +222,7 @@ public class LaporanPanel extends JPanel {
                 SwingUtilities.invokeLater(() -> {
                     tampilBtn.setEnabled(true);
 
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                             LaporanPanel.this,
                             "Gagal memuat laporan: " + ex.getMessage(),
                             "Error",
@@ -225,7 +235,7 @@ public class LaporanPanel extends JPanel {
 
     private void cetakLaporan() {
         if (laporanTerakhir == null) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     "Tampilkan laporan terlebih dahulu.",
                     "Peringatan",
@@ -234,21 +244,12 @@ public class LaporanPanel extends JPanel {
             return;
         }
 
-        JTextArea area = new JTextArea(laporanTerakhir.cetak());
-        area.setFont(new Font("Monospaced", Font.PLAIN, 12));
-        area.setEditable(false);
-
-        JOptionPane.showMessageDialog(
-                this,
-                new JScrollPane(area),
-                "Cetak Laporan Penjualan",
-                JOptionPane.INFORMATION_MESSAGE
-        );
+        Theme.tampilTeks(this, laporanTerakhir.cetak(), "Cetak Laporan Penjualan");
     }
 
     private void eksporCSV() {
         if (daftarTerakhir == null) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     "Tampilkan laporan terlebih dahulu.",
                     "Peringatan",
@@ -304,7 +305,7 @@ public class LaporanPanel extends JPanel {
 
             Files.writeString(path, csv.toString(), StandardCharsets.UTF_8);
 
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     "Laporan berhasil disimpan di:\n" + path,
                     "Berhasil",
@@ -312,7 +313,7 @@ public class LaporanPanel extends JPanel {
             );
 
         } catch (IOException ex) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     "Gagal menyimpan laporan: " + ex.getMessage(),
                     "Error",

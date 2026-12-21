@@ -12,11 +12,9 @@ import javax.swing.table.DefaultTableModel;
 import model.DetailPenjualan;
 import model.Penjualan;
 import service.LaporanService;
+import util.Theme;
 
 public class RiwayatPenjualanPanel extends JPanel {
-    private static final Color PRIMARY_GREEN = new Color(35, 75, 55);
-    private static final Color LIGHT_GRAY = new Color(240, 240, 240);
-
     private final LaporanService laporanService;
     private final DateTimeFormatter dtFmt = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
 
@@ -32,8 +30,8 @@ public class RiwayatPenjualanPanel extends JPanel {
         this.laporanService = new LaporanService();
 
         setLayout(new BorderLayout(15, 15));
-        setBackground(Color.WHITE);
-        setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+        setBackground(Theme.WARNA_BG_FORM);
+        setBorder(BorderFactory.createEmptyBorder(16, 20, 16, 20));
 
         initComponents();
         muatRiwayat();
@@ -41,23 +39,21 @@ public class RiwayatPenjualanPanel extends JPanel {
 
     private void initComponents() {
         JLabel title = new JLabel("Riwayat Penjualan");
-        title.setFont(new Font("Arial", Font.BOLD, 20));
-        title.setForeground(PRIMARY_GREEN);
+        title.setFont(Theme.FONT_JUDUL);
+        title.setForeground(Theme.WARNA_UTAMA);
         add(title, BorderLayout.NORTH);
 
-        JPanel filterPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 8));
-        filterPanel.setBackground(LIGHT_GRAY);
+        JPanel filterPanel = Theme.createCardPanel(10);
+        filterPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 4));
 
         startDateField = new JTextField(LocalDate.now().withDayOfMonth(1).toString(), 10);
         endDateField = new JTextField(LocalDate.now().toString(), 10);
 
         cariBtn = new JButton("Filter");
-        cariBtn.setBackground(PRIMARY_GREEN);
-        cariBtn.setForeground(Color.WHITE);
-        cariBtn.setFocusPainted(false);
+        Theme.styleButton(cariBtn, Theme.WARNA_UTAMA, Theme.WARNA_PUTIH);
 
         detailBtn = new JButton("Lihat Detail Item");
-        detailBtn.setFocusPainted(false);
+        Theme.styleButton(detailBtn, Theme.WARNA_TOMBOL_UBAH, Theme.WARNA_PUTIH);
 
         filterPanel.add(new JLabel("Dari (YYYY-MM-DD):"));
         filterPanel.add(startDateField);
@@ -84,13 +80,16 @@ public class RiwayatPenjualanPanel extends JPanel {
         };
 
         riwayatTable = new JTable(tableModel);
-        riwayatTable.setRowHeight(24);
-        riwayatTable.setFont(new Font("Arial", Font.PLAIN, 13));
+        Theme.styleTable(riwayatTable);
 
-        JPanel centerPanel = new JPanel(new BorderLayout(10, 10));
-        centerPanel.setBackground(Color.WHITE);
+        JScrollPane scroll = new JScrollPane(riwayatTable);
+        scroll.setBorder(BorderFactory.createLineBorder(Theme.WARNA_BORDER));
+        scroll.getViewport().setBackground(Theme.WARNA_PUTIH);
+
+        JPanel centerPanel = new JPanel(new BorderLayout(12, 12));
+        centerPanel.setBackground(Theme.WARNA_BG_FORM);
         centerPanel.add(filterPanel, BorderLayout.NORTH);
-        centerPanel.add(new JScrollPane(riwayatTable), BorderLayout.CENTER);
+        centerPanel.add(scroll, BorderLayout.CENTER);
 
         add(centerPanel, BorderLayout.CENTER);
 
@@ -111,7 +110,7 @@ public class RiwayatPenjualanPanel extends JPanel {
             }
 
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     "Tanggal tidak valid atau tanggal awal melewati tanggal akhir.",
                     "Peringatan",
@@ -128,7 +127,7 @@ public class RiwayatPenjualanPanel extends JPanel {
         int row = riwayatTable.getSelectedRow();
 
         if (row < 0 || daftarPenjualan == null) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     "Pilih salah satu transaksi terlebih dahulu.",
                     "Peringatan",
@@ -177,7 +176,7 @@ public class RiwayatPenjualanPanel extends JPanel {
                 SwingUtilities.invokeLater(() -> {
                     cariBtn.setEnabled(true);
 
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                             RiwayatPenjualanPanel.this,
                             "Gagal memuat riwayat: " + ex.getMessage(),
                             "Error",
@@ -221,7 +220,7 @@ public class RiwayatPenjualanPanel extends JPanel {
                 }
 
                 SwingUtilities.invokeLater(() ->
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                                 RiwayatPenjualanPanel.this,
                                 sb.toString(),
                                 "Detail Penjualan",
@@ -231,7 +230,7 @@ public class RiwayatPenjualanPanel extends JPanel {
 
             } catch (Exception ex) {
                 SwingUtilities.invokeLater(() ->
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                                 RiwayatPenjualanPanel.this,
                                 "Gagal memuat detail: " + ex.getMessage(),
                                 "Error",

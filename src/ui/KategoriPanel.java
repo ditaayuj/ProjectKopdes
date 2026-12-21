@@ -128,7 +128,7 @@ public class KategoriPanel extends JPanel {
         };
 
         tabelKategori = new JTable(tableModel);
-        tabelKategori.setRowHeight(24);
+        Theme.styleTable(tabelKategori);
         tabelKategori.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tabelKategori.getColumnModel().getColumn(0).setPreferredWidth(50);
         tabelKategori.getColumnModel().getColumn(1).setPreferredWidth(200);
@@ -139,10 +139,7 @@ public class KategoriPanel extends JPanel {
 
     private JButton buatTombol(String teks, Color warna) {
         JButton tombol = new JButton(teks);
-        tombol.setBackground(warna);
-        tombol.setForeground(Theme.WARNA_PUTIH);
-        tombol.setFont(Theme.FONT_LABEL_BOLD);
-        tombol.setFocusPainted(false);
+        Theme.styleButton(tombol, warna, Theme.WARNA_PUTIH);
         return tombol;
     }
 
@@ -198,14 +195,14 @@ public class KategoriPanel extends JPanel {
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         KategoriPanel.this,
                         "Proses memuat data kategori terganggu.",
                         "Peringatan",
                         JOptionPane.WARNING_MESSAGE
                     );
                 } catch (ExecutionException e) {
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         KategoriPanel.this,
                         "Gagal memuat kategori: " + ambilPesanError(e),
                         "Error",
@@ -223,7 +220,7 @@ public class KategoriPanel extends JPanel {
         String deskripsi = txtDeskripsi.getText().trim();
 
         if (nama.isEmpty()) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Nama kategori harus diisi.",
                 "Peringatan",
@@ -246,7 +243,7 @@ public class KategoriPanel extends JPanel {
                 setTombolAktif(true);
                 try {
                     if (get()) {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             KategoriPanel.this,
                             "Kategori berhasil ditambahkan.",
                             "Sukses",
@@ -257,14 +254,14 @@ public class KategoriPanel extends JPanel {
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         KategoriPanel.this,
                         "Proses tambah kategori terganggu.",
                         "Peringatan",
                         JOptionPane.WARNING_MESSAGE
                     );
                 } catch (ExecutionException e) {
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         KategoriPanel.this,
                         "Gagal menambahkan kategori: " + ambilPesanError(e),
                         "Error",
@@ -279,7 +276,7 @@ public class KategoriPanel extends JPanel {
 
     private void prosesUbah() {
         if (selectedId <= 0) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Pilih kategori yang ingin diubah dari tabel.",
                 "Peringatan",
@@ -292,7 +289,7 @@ public class KategoriPanel extends JPanel {
         String deskripsi = txtDeskripsi.getText().trim();
 
         if (nama.isEmpty()) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Nama kategori harus diisi.",
                 "Peringatan",
@@ -315,7 +312,7 @@ public class KategoriPanel extends JPanel {
                 setTombolAktif(true);
                 try {
                     if (get()) {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             KategoriPanel.this,
                             "Kategori berhasil diperbarui.",
                             "Sukses",
@@ -326,14 +323,14 @@ public class KategoriPanel extends JPanel {
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         KategoriPanel.this,
                         "Proses ubah kategori terganggu.",
                         "Peringatan",
                         JOptionPane.WARNING_MESSAGE
                     );
                 } catch (ExecutionException e) {
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         KategoriPanel.this,
                         "Gagal mengubah kategori: " + ambilPesanError(e),
                         "Error",
@@ -348,7 +345,7 @@ public class KategoriPanel extends JPanel {
 
     private void prosesHapus() {
         if (selectedId <= 0) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Pilih kategori yang ingin dihapus dari tabel.",
                 "Peringatan",
@@ -357,14 +354,7 @@ public class KategoriPanel extends JPanel {
             return;
         }
 
-        int konfirmasi = JOptionPane.showConfirmDialog(
-            this,
-            "Yakin ingin menghapus kategori ini?",
-            "Konfirmasi Hapus",
-            JOptionPane.YES_NO_OPTION
-        );
-
-        if (konfirmasi != JOptionPane.YES_OPTION) {
+        if (!Theme.tampilKonfirmasi(this, "Yakin ingin menghapus kategori ini?", "Konfirmasi Hapus")) {
             return;
         }
 
@@ -382,7 +372,7 @@ public class KategoriPanel extends JPanel {
                 setTombolAktif(true);
                 try {
                     if (get()) {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             KategoriPanel.this,
                             "Kategori berhasil dihapus.",
                             "Sukses",
@@ -393,7 +383,7 @@ public class KategoriPanel extends JPanel {
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         KategoriPanel.this,
                         "Proses hapus kategori terganggu.",
                         "Peringatan",
@@ -402,14 +392,14 @@ public class KategoriPanel extends JPanel {
                 } catch (ExecutionException e) {
                     Throwable cause = e.getCause();
                     if (cause instanceof SQLException) {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             KategoriPanel.this,
                             "Kategori tidak dapat dihapus karena masih digunakan oleh data produk.\nDetail: " + cause.getMessage(),
                             "Gagal Hapus",
                             JOptionPane.WARNING_MESSAGE
                         );
                     } else {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             KategoriPanel.this,
                             "Gagal menghapus kategori: " + ambilPesanError(e),
                             "Error",

@@ -102,7 +102,7 @@ public class PenerimaanPanel extends JPanel {
             }
         };
         tabelItem = new JTable(modelItem);
-        tabelItem.setRowHeight(24);
+        Theme.styleTable(tabelItem);
         tabelItem.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         JPanel panelBawah = new JPanel(new BorderLayout(10, 10));
@@ -180,8 +180,10 @@ public class PenerimaanPanel extends JPanel {
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
         cmbProduk = new JComboBox<>();
-        txtQty = new JTextField(8);
+        txtQty = new JTextField(6);
+        txtQty.setMinimumSize(new Dimension(60, 28));
         txtHargaBeli = new JTextField(10);
+        txtHargaBeli.setMinimumSize(new Dimension(110, 28));
         btnTambahItem = buatTombol("Tambah Item", Theme.WARNA_TOMBOL_UBAH);
         btnHapusItem = buatTombol("Hapus Item", Theme.WARNA_TOMBOL_HAPUS);
 
@@ -227,7 +229,7 @@ public class PenerimaanPanel extends JPanel {
             }
         };
         tabelRiwayat = new JTable(modelRiwayat);
-        tabelRiwayat.setRowHeight(24);
+        Theme.styleTable(tabelRiwayat);
         tabelRiwayat.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         String[] kolomDetail = {"Produk", "Satuan", "Qty", "Harga Beli", "Subtotal"};
@@ -238,7 +240,7 @@ public class PenerimaanPanel extends JPanel {
             }
         };
         tabelDetailRiwayat = new JTable(modelDetailRiwayat);
-        tabelDetailRiwayat.setRowHeight(24);
+        Theme.styleTable(tabelDetailRiwayat);
 
         JScrollPane scrollHeader = new JScrollPane(tabelRiwayat);
         scrollHeader.setBorder(BorderFactory.createTitledBorder("Daftar Penerimaan Barang"));
@@ -257,10 +259,7 @@ public class PenerimaanPanel extends JPanel {
 
     private JButton buatTombol(String teks, Color warna) {
         JButton tombol = new JButton(teks);
-        tombol.setBackground(warna);
-        tombol.setForeground(Theme.WARNA_PUTIH);
-        tombol.setFont(Theme.FONT_LABEL_BOLD);
-        tombol.setFocusPainted(false);
+        Theme.styleButton(tombol, warna, Theme.WARNA_PUTIH);
         return tombol;
     }
 
@@ -328,14 +327,14 @@ public class PenerimaanPanel extends JPanel {
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         PenerimaanPanel.this,
                         "Proses memuat data awal terganggu.",
                         "Peringatan",
                         JOptionPane.WARNING_MESSAGE
                     );
                 } catch (ExecutionException e) {
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         PenerimaanPanel.this,
                         "Gagal memuat data pemasok/produk: " + ambilPesanError(e),
                         "Error",
@@ -351,7 +350,7 @@ public class PenerimaanPanel extends JPanel {
     private void tambahItemKeDaftar() {
         Produk produk = (Produk) cmbProduk.getSelectedItem();
         if (produk == null) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Pilih produk terlebih dahulu.",
                 "Peringatan",
@@ -362,7 +361,7 @@ public class PenerimaanPanel extends JPanel {
 
         for (DetailPenerimaan item : daftarItem) {
             if (item.getIdProduk() == produk.getIdProduk()) {
-                JOptionPane.showMessageDialog(
+                Theme.tampilPesan(
                     this,
                     "Produk \"" + produk.getNamaProduk() + "\" sudah ada di daftar. Hapus terlebih dahulu jika ingin mengubah jumlah.",
                     "Peringatan",
@@ -377,7 +376,7 @@ public class PenerimaanPanel extends JPanel {
             return;
         }
         if (qty.compareTo(BigDecimal.ZERO) <= 0) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Qty harus lebih dari 0.",
                 "Peringatan",
@@ -391,7 +390,7 @@ public class PenerimaanPanel extends JPanel {
             return;
         }
         if (hargaBeli.compareTo(BigDecimal.ZERO) < 0) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Harga beli tidak boleh negatif.",
                 "Peringatan",
@@ -415,7 +414,7 @@ public class PenerimaanPanel extends JPanel {
     private void hapusItemTerpilih() {
         int row = tabelItem.getSelectedRow();
         if (row < 0) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Pilih item di tabel yang ingin dihapus.",
                 "Peringatan",
@@ -451,7 +450,7 @@ public class PenerimaanPanel extends JPanel {
 
     private void prosesSimpan() {
         if (pengguna == null || pengguna.getIdPengguna() <= 0) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Data petugas tidak valid. Silakan login ulang.",
                 "Peringatan",
@@ -462,7 +461,7 @@ public class PenerimaanPanel extends JPanel {
 
         String noPenerimaan = txtNoPenerimaan.getText().trim();
         if (noPenerimaan.isEmpty()) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Nomor penerimaan harus diisi.",
                 "Peringatan",
@@ -473,7 +472,7 @@ public class PenerimaanPanel extends JPanel {
 
         Pemasok pemasok = (Pemasok) cmbPemasok.getSelectedItem();
         if (pemasok == null) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Pilih pemasok terlebih dahulu.",
                 "Peringatan",
@@ -483,7 +482,7 @@ public class PenerimaanPanel extends JPanel {
         }
 
         if (daftarItem.isEmpty()) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Tambahkan minimal 1 item barang masuk terlebih dahulu.",
                 "Peringatan",
@@ -492,14 +491,7 @@ public class PenerimaanPanel extends JPanel {
             return;
         }
 
-        int konfirmasi = JOptionPane.showConfirmDialog(
-            this,
-            "Simpan penerimaan barang ini?\nStok produk akan bertambah secara otomatis.",
-            "Konfirmasi Simpan",
-            JOptionPane.YES_NO_OPTION
-        );
-
-        if (konfirmasi != JOptionPane.YES_OPTION) {
+        if (!Theme.tampilKonfirmasi(this, "Simpan penerimaan barang ini?<br>Stok produk akan bertambah secara otomatis.", "Konfirmasi Simpan")) {
             return;
         }
 
@@ -527,7 +519,7 @@ public class PenerimaanPanel extends JPanel {
                 setTombolInputAktif(true);
                 try {
                     if (get()) {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             PenerimaanPanel.this,
                             "Penerimaan barang berhasil disimpan dan stok telah ditambahkan.",
                             "Sukses",
@@ -539,14 +531,14 @@ public class PenerimaanPanel extends JPanel {
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         PenerimaanPanel.this,
                         "Proses simpan penerimaan terganggu.",
                         "Peringatan",
                         JOptionPane.WARNING_MESSAGE
                     );
                 } catch (ExecutionException e) {
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         PenerimaanPanel.this,
                         "Gagal menyimpan penerimaan (perubahan dibatalkan/rollback): " + ambilPesanError(e),
                         "Error",
@@ -593,14 +585,14 @@ public class PenerimaanPanel extends JPanel {
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         PenerimaanPanel.this,
                         "Proses memuat riwayat terganggu.",
                         "Peringatan",
                         JOptionPane.WARNING_MESSAGE
                     );
                 } catch (ExecutionException e) {
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         PenerimaanPanel.this,
                         "Gagal memuat riwayat penerimaan: " + ambilPesanError(e),
                         "Error",
@@ -640,14 +632,14 @@ public class PenerimaanPanel extends JPanel {
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         PenerimaanPanel.this,
                         "Proses memuat rincian penerimaan terganggu.",
                         "Peringatan",
                         JOptionPane.WARNING_MESSAGE
                     );
                 } catch (ExecutionException e) {
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         PenerimaanPanel.this,
                         "Gagal memuat rincian penerimaan: " + ambilPesanError(e),
                         "Error",
@@ -679,7 +671,7 @@ public class PenerimaanPanel extends JPanel {
     private BigDecimal parseAngka(String teks, String namaField) {
         String bersih = teks.trim().replace(",", ".");
         if (bersih.isEmpty()) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 namaField + " harus diisi angka.",
                 "Peringatan",
@@ -691,7 +683,7 @@ public class PenerimaanPanel extends JPanel {
         try {
             return new BigDecimal(bersih);
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 namaField + " harus berupa angka yang valid.",
                 "Peringatan",

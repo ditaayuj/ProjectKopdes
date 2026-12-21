@@ -3,6 +3,7 @@ package ui;
 import dao.PenggunaDAO;
 import model.Pengguna;
 import service.AuthService;
+import util.Theme;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -32,8 +33,8 @@ public class PenggunaPanel extends JPanel {
     private int idPenggunaTerpilih = 0;
 
     public PenggunaPanel() {
-        setLayout(new BorderLayout(10, 10));
-        setBackground(Color.WHITE);
+        setLayout(new BorderLayout(12, 12));
+        setBackground(Theme.WARNA_BG_FORM);
         setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
 
         initComponents();
@@ -42,14 +43,14 @@ public class PenggunaPanel extends JPanel {
 
     private void initComponents() {
         JLabel title = new JLabel("Manajemen Pengguna");
-        title.setFont(new Font("Arial", Font.BOLD, 20));
-        title.setForeground(new Color(35, 75, 55));
+        title.setFont(Theme.FONT_JUDUL);
+        title.setForeground(Theme.WARNA_UTAMA);
 
         add(title, BorderLayout.NORTH);
 
         JPanel formPanel = new JPanel(new GridLayout(4, 2, 10, 8));
         formPanel.setBorder(BorderFactory.createTitledBorder("Form Pengguna"));
-        formPanel.setBackground(Color.WHITE);
+        formPanel.setBackground(Theme.WARNA_PUTIH);
 
         namaField = new JTextField();
         usernameField = new JTextField();
@@ -74,21 +75,26 @@ public class PenggunaPanel extends JPanel {
         formPanel.add(new JLabel("Role"));
         formPanel.add(roleCombo);
 
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        buttonPanel.setBackground(Color.WHITE);
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
+        buttonPanel.setBackground(Theme.WARNA_PUTIH);
 
         tambahButton = new JButton("Tambah");
         ubahButton = new JButton("Ubah");
         hapusButton = new JButton("Hapus");
         bersihkanButton = new JButton("Bersihkan");
 
+        Theme.styleButton(tambahButton, Theme.WARNA_UTAMA, Theme.WARNA_PUTIH);
+        Theme.styleButton(ubahButton, Theme.WARNA_TOMBOL_UBAH, Theme.WARNA_PUTIH);
+        Theme.styleButton(hapusButton, Theme.WARNA_TOMBOL_HAPUS, Theme.WARNA_PUTIH);
+        Theme.styleButton(bersihkanButton, Theme.WARNA_TOMBOL_RESET, Theme.WARNA_PUTIH);
+
         buttonPanel.add(tambahButton);
         buttonPanel.add(ubahButton);
         buttonPanel.add(hapusButton);
         buttonPanel.add(bersihkanButton);
 
-        JPanel topPanel = new JPanel(new BorderLayout(5, 5));
-        topPanel.setBackground(Color.WHITE);
+        JPanel topPanel = Theme.createCardPanel(10);
+        topPanel.setLayout(new BorderLayout(8, 8));
         topPanel.add(formPanel, BorderLayout.CENTER);
         topPanel.add(buttonPanel, BorderLayout.SOUTH);
 
@@ -107,14 +113,15 @@ public class PenggunaPanel extends JPanel {
         };
 
         penggunaTable = new JTable(tableModel);
-        penggunaTable.setRowHeight(25);
+        Theme.styleTable(penggunaTable);
         penggunaTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         JScrollPane scrollPane = new JScrollPane(penggunaTable);
         scrollPane.setBorder(BorderFactory.createTitledBorder("Daftar Pengguna"));
+        scrollPane.getViewport().setBackground(Theme.WARNA_PUTIH);
 
-        JPanel centerPanel = new JPanel(new BorderLayout(10, 10));
-        centerPanel.setBackground(Color.WHITE);
+        JPanel centerPanel = new JPanel(new BorderLayout(12, 12));
+        centerPanel.setBackground(Theme.WARNA_BG_FORM);
         centerPanel.add(topPanel, BorderLayout.NORTH);
         centerPanel.add(scrollPane, BorderLayout.CENTER);
 
@@ -175,7 +182,7 @@ public class PenggunaPanel extends JPanel {
         String role = (String) roleCombo.getSelectedItem();
 
         if (nama.isEmpty() || username.isEmpty() || password.isEmpty()) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     "Nama, username, dan password harus diisi.",
                     "Peringatan",
@@ -185,7 +192,7 @@ public class PenggunaPanel extends JPanel {
         }
 
         if (nama.length() > 100 || username.length() > 50) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     "Nama atau username melebihi batas karakter.",
                     "Peringatan",
@@ -212,7 +219,7 @@ public class PenggunaPanel extends JPanel {
 
     private void ubahPengguna() {
         if (idPenggunaTerpilih == 0) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     "Pilih pengguna yang ingin diubah.",
                     "Peringatan",
@@ -227,7 +234,7 @@ public class PenggunaPanel extends JPanel {
         String role = (String) roleCombo.getSelectedItem();
 
         if (nama.isEmpty() || username.isEmpty()) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     "Nama dan username harus diisi.",
                     "Peringatan",
@@ -237,7 +244,7 @@ public class PenggunaPanel extends JPanel {
         }
 
         if (nama.length() > 100 || username.length() > 50) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     "Nama atau username melebihi batas karakter.",
                     "Peringatan",
@@ -278,7 +285,7 @@ public class PenggunaPanel extends JPanel {
 
     private void hapusPengguna() {
         if (idPenggunaTerpilih == 0) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     "Pilih pengguna yang ingin dihapus.",
                     "Peringatan",
@@ -287,14 +294,7 @@ public class PenggunaPanel extends JPanel {
             return;
         }
 
-        int pilihan = JOptionPane.showConfirmDialog(
-                this,
-                "Apakah kamu yakin ingin menghapus pengguna ini?",
-                "Konfirmasi Hapus",
-                JOptionPane.YES_NO_OPTION
-        );
-
-        if (pilihan == JOptionPane.YES_OPTION) {
+        if (Theme.tampilKonfirmasi(this, "Apakah kamu yakin ingin menghapus pengguna ini?", "Konfirmasi Hapus")) {
             int id = idPenggunaTerpilih;
 
             jalankanAksi(
@@ -354,7 +354,7 @@ public class PenggunaPanel extends JPanel {
             protected void done() {
                 try {
                     if (get()) {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                                 PenggunaPanel.this,
                                 pesanBerhasil,
                                 "Berhasil",
@@ -365,7 +365,7 @@ public class PenggunaPanel extends JPanel {
                         muatDataPengguna();
 
                     } else {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                                 PenggunaPanel.this,
                                 "Operasi gagal dilakukan.",
                                 "Peringatan",
@@ -399,7 +399,7 @@ public class PenggunaPanel extends JPanel {
             penyebab = ex.getCause();
         }
 
-        JOptionPane.showMessageDialog(
+        Theme.tampilPesan(
                 this,
                 penyebab.getMessage(),
                 "Error",

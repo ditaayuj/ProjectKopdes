@@ -238,7 +238,7 @@ public class ProdukPanel extends JPanel {
         };
 
         tabelProduk = new JTable(tableModel);
-        tabelProduk.setRowHeight(24);
+        Theme.styleTable(tabelProduk);
         tabelProduk.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tabelProduk.getColumnModel().getColumn(0).setPreferredWidth(40);
         tabelProduk.getColumnModel().getColumn(1).setPreferredWidth(110);
@@ -283,10 +283,7 @@ public class ProdukPanel extends JPanel {
 
     private JButton buatTombol(String teks, Color warna) {
         JButton tombol = new JButton(teks);
-        tombol.setBackground(warna);
-        tombol.setForeground(Theme.WARNA_PUTIH);
-        tombol.setFont(Theme.FONT_LABEL_BOLD);
-        tombol.setFocusPainted(false);
+        Theme.styleButton(tombol, warna, Theme.WARNA_PUTIH);
         return tombol;
     }
 
@@ -350,7 +347,7 @@ public class ProdukPanel extends JPanel {
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                     setTombolAktif(true);
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         ProdukPanel.this,
                         "Proses memuat kategori terganggu.",
                         "Peringatan",
@@ -358,7 +355,7 @@ public class ProdukPanel extends JPanel {
                     );
                 } catch (ExecutionException e) {
                     setTombolAktif(true);
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         ProdukPanel.this,
                         "Gagal memuat kategori: " + ambilPesanError(e),
                         "Error",
@@ -402,14 +399,14 @@ public class ProdukPanel extends JPanel {
                     perbaruiBannerStokMinimum(hasil.daftarMinimum);
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         ProdukPanel.this,
                         "Proses memuat data produk terganggu.",
                         "Peringatan",
                         JOptionPane.WARNING_MESSAGE
                     );
                 } catch (ExecutionException e) {
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         ProdukPanel.this,
                         "Gagal memuat produk: " + ambilPesanError(e),
                         "Error",
@@ -495,7 +492,7 @@ public class ProdukPanel extends JPanel {
     private Produk ambilProdukDariForm(int idProduk) {
         Kategori kategoriDipilih = (Kategori) cmbKategori.getSelectedItem();
         if (kategoriDipilih == null) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Kategori produk harus dipilih. Tambahkan kategori terlebih dahulu jika masih kosong.",
                 "Peringatan",
@@ -507,7 +504,7 @@ public class ProdukPanel extends JPanel {
         String namaProduk = txtNamaProduk.getText().trim();
         String satuan = txtSatuan.getText().trim();
         if (namaProduk.isEmpty() || satuan.isEmpty()) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Nama produk dan satuan harus diisi.",
                 "Peringatan",
@@ -549,7 +546,7 @@ public class ProdukPanel extends JPanel {
     private BigDecimal parseAngka(String teks, String namaField) {
         String bersih = teks.trim().replace(",", ".");
         if (bersih.isEmpty()) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 namaField + " harus diisi angka.",
                 "Peringatan",
@@ -561,7 +558,7 @@ public class ProdukPanel extends JPanel {
         try {
             return new BigDecimal(bersih);
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 namaField + " harus berupa angka yang valid.",
                 "Peringatan",
@@ -590,7 +587,7 @@ public class ProdukPanel extends JPanel {
                 setTombolAktif(true);
                 try {
                     if (get()) {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             ProdukPanel.this,
                             "Produk berhasil ditambahkan.",
                             "Sukses",
@@ -601,14 +598,14 @@ public class ProdukPanel extends JPanel {
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         ProdukPanel.this,
                         "Proses tambah produk terganggu.",
                         "Peringatan",
                         JOptionPane.WARNING_MESSAGE
                     );
                 } catch (ExecutionException e) {
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         ProdukPanel.this,
                         "Gagal menambahkan produk: " + ambilPesanError(e),
                         "Error",
@@ -623,7 +620,7 @@ public class ProdukPanel extends JPanel {
 
     private void prosesUbah() {
         if (selectedId <= 0) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Pilih produk yang ingin diubah dari tabel.",
                 "Peringatan",
@@ -650,7 +647,7 @@ public class ProdukPanel extends JPanel {
                 setTombolAktif(true);
                 try {
                     if (get()) {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             ProdukPanel.this,
                             "Produk berhasil diperbarui.",
                             "Sukses",
@@ -661,14 +658,14 @@ public class ProdukPanel extends JPanel {
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         ProdukPanel.this,
                         "Proses ubah produk terganggu.",
                         "Peringatan",
                         JOptionPane.WARNING_MESSAGE
                     );
                 } catch (ExecutionException e) {
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         ProdukPanel.this,
                         "Gagal mengubah produk: " + ambilPesanError(e),
                         "Error",
@@ -683,7 +680,7 @@ public class ProdukPanel extends JPanel {
 
     private void prosesHapus() {
         if (selectedId <= 0) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Pilih produk yang ingin dihapus dari tabel.",
                 "Peringatan",
@@ -692,14 +689,7 @@ public class ProdukPanel extends JPanel {
             return;
         }
 
-        int konfirmasi = JOptionPane.showConfirmDialog(
-            this,
-            "Yakin ingin menghapus produk ini?",
-            "Konfirmasi Hapus",
-            JOptionPane.YES_NO_OPTION
-        );
-
-        if (konfirmasi != JOptionPane.YES_OPTION) {
+        if (!Theme.tampilKonfirmasi(this, "Yakin ingin menghapus produk ini?", "Konfirmasi Hapus")) {
             return;
         }
 
@@ -717,7 +707,7 @@ public class ProdukPanel extends JPanel {
                 setTombolAktif(true);
                 try {
                     if (get()) {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             ProdukPanel.this,
                             "Produk berhasil dihapus.",
                             "Sukses",
@@ -728,7 +718,7 @@ public class ProdukPanel extends JPanel {
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         ProdukPanel.this,
                         "Proses hapus produk terganggu.",
                         "Peringatan",
@@ -737,7 +727,7 @@ public class ProdukPanel extends JPanel {
                 } catch (ExecutionException e) {
                     Throwable cause = e.getCause();
                     if (cause instanceof SQLException) {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             ProdukPanel.this,
                             "Produk tidak dapat dihapus karena sudah tercatat pada transaksi.\n" +
                             "Nonaktifkan produk melalui centang 'Produk Aktif' jika sudah tidak dijual.\n" +
@@ -746,7 +736,7 @@ public class ProdukPanel extends JPanel {
                             JOptionPane.WARNING_MESSAGE
                         );
                     } else {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             ProdukPanel.this,
                             "Gagal menghapus produk: " + ambilPesanError(e),
                             "Error",

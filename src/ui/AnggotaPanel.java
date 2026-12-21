@@ -2,6 +2,7 @@ package ui;
 
 import model.Anggota;
 import service.AnggotaService;
+import util.Theme;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -30,8 +31,8 @@ public class AnggotaPanel extends JPanel {
     private int idAnggotaTerpilih = 0;
 
     public AnggotaPanel() {
-        setLayout(new BorderLayout(10, 10));
-        setBackground(Color.WHITE);
+        setLayout(new BorderLayout(12, 12));
+        setBackground(Theme.WARNA_BG_FORM);
         setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
 
         initComponents();
@@ -40,14 +41,14 @@ public class AnggotaPanel extends JPanel {
 
     private void initComponents() {
         JLabel title = new JLabel("Data Anggota Koperasi");
-        title.setFont(new Font("Arial", Font.BOLD, 20));
-        title.setForeground(new Color(35, 75, 55));
+        title.setFont(Theme.FONT_JUDUL);
+        title.setForeground(Theme.WARNA_UTAMA);
 
         add(title, BorderLayout.NORTH);
 
         JPanel formPanel = new JPanel(new GridLayout(4, 2, 10, 8));
         formPanel.setBorder(BorderFactory.createTitledBorder("Form Anggota"));
-        formPanel.setBackground(Color.WHITE);
+        formPanel.setBackground(Theme.WARNA_PUTIH);
 
         noAnggotaField = new JTextField();
         namaField = new JTextField();
@@ -66,21 +67,26 @@ public class AnggotaPanel extends JPanel {
         formPanel.add(new JLabel("Alamat"));
         formPanel.add(alamatField);
 
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        buttonPanel.setBackground(Color.WHITE);
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
+        buttonPanel.setBackground(Theme.WARNA_PUTIH);
 
         tambahButton = new JButton("Tambah");
         ubahButton = new JButton("Ubah");
         hapusButton = new JButton("Hapus");
         bersihkanButton = new JButton("Bersihkan");
 
+        Theme.styleButton(tambahButton, Theme.WARNA_UTAMA, Theme.WARNA_PUTIH);
+        Theme.styleButton(ubahButton, Theme.WARNA_TOMBOL_UBAH, Theme.WARNA_PUTIH);
+        Theme.styleButton(hapusButton, Theme.WARNA_TOMBOL_HAPUS, Theme.WARNA_PUTIH);
+        Theme.styleButton(bersihkanButton, Theme.WARNA_TOMBOL_RESET, Theme.WARNA_PUTIH);
+
         buttonPanel.add(tambahButton);
         buttonPanel.add(ubahButton);
         buttonPanel.add(hapusButton);
         buttonPanel.add(bersihkanButton);
 
-        JPanel topPanel = new JPanel(new BorderLayout(5, 5));
-        topPanel.setBackground(Color.WHITE);
+        JPanel topPanel = Theme.createCardPanel(10);
+        topPanel.setLayout(new BorderLayout(8, 8));
         topPanel.add(formPanel, BorderLayout.CENTER);
         topPanel.add(buttonPanel, BorderLayout.SOUTH);
 
@@ -100,14 +106,19 @@ public class AnggotaPanel extends JPanel {
         };
 
         anggotaTable = new JTable(tableModel);
-        anggotaTable.setRowHeight(25);
+        Theme.styleTable(anggotaTable);
         anggotaTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         JScrollPane scrollPane = new JScrollPane(anggotaTable);
         scrollPane.setBorder(BorderFactory.createTitledBorder("Daftar Anggota"));
+        scrollPane.getViewport().setBackground(Theme.WARNA_PUTIH);
 
-        add(topPanel, BorderLayout.CENTER);
-        add(scrollPane, BorderLayout.SOUTH);
+        JPanel centerPanel = new JPanel(new BorderLayout(12, 12));
+        centerPanel.setBackground(Theme.WARNA_BG_FORM);
+        centerPanel.add(topPanel, BorderLayout.NORTH);
+        centerPanel.add(scrollPane, BorderLayout.CENTER);
+
+        add(centerPanel, BorderLayout.CENTER);
 
         tambahButton.addActionListener(e -> tambahAnggota());
         ubahButton.addActionListener(e -> ubahAnggota());
@@ -164,7 +175,7 @@ public class AnggotaPanel extends JPanel {
         try {
             anggota = ambilDataForm(0);
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     ex.getMessage(),
                     "Peringatan",
@@ -179,7 +190,7 @@ public class AnggotaPanel extends JPanel {
 
     private void ubahAnggota() {
         if (idAnggotaTerpilih == 0) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     "Pilih anggota yang ingin diubah.",
                     "Peringatan",
@@ -193,7 +204,7 @@ public class AnggotaPanel extends JPanel {
         try {
             anggota = ambilDataForm(idAnggotaTerpilih);
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     ex.getMessage(),
                     "Peringatan",
@@ -208,7 +219,7 @@ public class AnggotaPanel extends JPanel {
 
     private void hapusAnggota() {
         if (idAnggotaTerpilih == 0) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                     this,
                     "Pilih anggota yang ingin dihapus.",
                     "Peringatan",
@@ -217,14 +228,7 @@ public class AnggotaPanel extends JPanel {
             return;
         }
 
-        int pilihan = JOptionPane.showConfirmDialog(
-                this,
-                "Apakah kamu yakin ingin menghapus anggota ini?",
-                "Konfirmasi Hapus",
-                JOptionPane.YES_NO_OPTION
-        );
-
-        if (pilihan == JOptionPane.YES_OPTION) {
+        if (Theme.tampilKonfirmasi(this, "Apakah kamu yakin ingin menghapus anggota ini?", "Konfirmasi Hapus")) {
             int id = idAnggotaTerpilih;
 
             jalankanAksi(() -> anggotaService.hapusAnggota(id),
@@ -300,7 +304,7 @@ public class AnggotaPanel extends JPanel {
             protected void done() {
                 try {
                     if (get()) {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                                 AnggotaPanel.this,
                                 pesanBerhasil,
                                 "Berhasil",
@@ -310,7 +314,7 @@ public class AnggotaPanel extends JPanel {
                         bersihkanForm();
                         muatDataAnggota();
                     } else {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                                 AnggotaPanel.this,
                                 "Operasi gagal dilakukan.",
                                 "Peringatan",
@@ -344,7 +348,7 @@ public class AnggotaPanel extends JPanel {
             penyebab = ex.getCause();
         }
 
-        JOptionPane.showMessageDialog(
+        Theme.tampilPesan(
                 this,
                 penyebab.getMessage(),
                 "Error",

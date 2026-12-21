@@ -139,7 +139,7 @@ public class PemasokPanel extends JPanel {
         };
 
         tabelPemasok = new JTable(tableModel);
-        tabelPemasok.setRowHeight(24);
+        Theme.styleTable(tabelPemasok);
         tabelPemasok.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tabelPemasok.getColumnModel().getColumn(0).setPreferredWidth(50);
         tabelPemasok.getColumnModel().getColumn(1).setPreferredWidth(200);
@@ -151,10 +151,7 @@ public class PemasokPanel extends JPanel {
 
     private JButton buatTombol(String teks, Color warna) {
         JButton tombol = new JButton(teks);
-        tombol.setBackground(warna);
-        tombol.setForeground(Theme.WARNA_PUTIH);
-        tombol.setFont(Theme.FONT_LABEL_BOLD);
-        tombol.setFocusPainted(false);
+        Theme.styleButton(tombol, warna, Theme.WARNA_PUTIH);
         return tombol;
     }
 
@@ -215,14 +212,14 @@ public class PemasokPanel extends JPanel {
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         PemasokPanel.this,
                         "Proses memuat data pemasok terganggu.",
                         "Peringatan",
                         JOptionPane.WARNING_MESSAGE
                     );
                 } catch (ExecutionException e) {
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         PemasokPanel.this,
                         "Gagal memuat pemasok: " + ambilPesanError(e),
                         "Error",
@@ -241,7 +238,7 @@ public class PemasokPanel extends JPanel {
         String alamat = txtAlamat.getText().trim();
 
         if (nama.isEmpty()) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Nama pemasok harus diisi.",
                 "Peringatan",
@@ -264,7 +261,7 @@ public class PemasokPanel extends JPanel {
                 setTombolAktif(true);
                 try {
                     if (get()) {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             PemasokPanel.this,
                             "Data pemasok berhasil ditambahkan.",
                             "Sukses",
@@ -275,14 +272,14 @@ public class PemasokPanel extends JPanel {
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         PemasokPanel.this,
                         "Proses tambah pemasok terganggu.",
                         "Peringatan",
                         JOptionPane.WARNING_MESSAGE
                     );
                 } catch (ExecutionException e) {
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         PemasokPanel.this,
                         "Gagal menambahkan pemasok: " + ambilPesanError(e),
                         "Error",
@@ -297,7 +294,7 @@ public class PemasokPanel extends JPanel {
 
     private void prosesUbah() {
         if (selectedId <= 0) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Pilih pemasok yang ingin diubah dari tabel.",
                 "Peringatan",
@@ -311,7 +308,7 @@ public class PemasokPanel extends JPanel {
         String alamat = txtAlamat.getText().trim();
 
         if (nama.isEmpty()) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Nama pemasok harus diisi.",
                 "Peringatan",
@@ -334,7 +331,7 @@ public class PemasokPanel extends JPanel {
                 setTombolAktif(true);
                 try {
                     if (get()) {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             PemasokPanel.this,
                             "Data pemasok berhasil diperbarui.",
                             "Sukses",
@@ -345,14 +342,14 @@ public class PemasokPanel extends JPanel {
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         PemasokPanel.this,
                         "Proses ubah pemasok terganggu.",
                         "Peringatan",
                         JOptionPane.WARNING_MESSAGE
                     );
                 } catch (ExecutionException e) {
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         PemasokPanel.this,
                         "Gagal mengubah pemasok: " + ambilPesanError(e),
                         "Error",
@@ -367,7 +364,7 @@ public class PemasokPanel extends JPanel {
 
     private void prosesHapus() {
         if (selectedId <= 0) {
-            JOptionPane.showMessageDialog(
+            Theme.tampilPesan(
                 this,
                 "Pilih pemasok yang ingin dihapus dari tabel.",
                 "Peringatan",
@@ -376,14 +373,7 @@ public class PemasokPanel extends JPanel {
             return;
         }
 
-        int konfirmasi = JOptionPane.showConfirmDialog(
-            this,
-            "Yakin ingin menghapus data pemasok ini?",
-            "Konfirmasi Hapus",
-            JOptionPane.YES_NO_OPTION
-        );
-
-        if (konfirmasi != JOptionPane.YES_OPTION) {
+        if (!Theme.tampilKonfirmasi(this, "Yakin ingin menghapus data pemasok ini?", "Konfirmasi Hapus")) {
             return;
         }
 
@@ -401,7 +391,7 @@ public class PemasokPanel extends JPanel {
                 setTombolAktif(true);
                 try {
                     if (get()) {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             PemasokPanel.this,
                             "Data pemasok berhasil dihapus.",
                             "Sukses",
@@ -412,7 +402,7 @@ public class PemasokPanel extends JPanel {
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    JOptionPane.showMessageDialog(
+                    Theme.tampilPesan(
                         PemasokPanel.this,
                         "Proses hapus pemasok terganggu.",
                         "Peringatan",
@@ -421,14 +411,14 @@ public class PemasokPanel extends JPanel {
                 } catch (ExecutionException e) {
                     Throwable cause = e.getCause();
                     if (cause instanceof SQLException) {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             PemasokPanel.this,
                             "Pemasok tidak dapat dihapus karena sudah tercatat pada riwayat penerimaan barang.\nDetail: " + cause.getMessage(),
                             "Gagal Hapus",
                             JOptionPane.WARNING_MESSAGE
                         );
                     } else {
-                        JOptionPane.showMessageDialog(
+                        Theme.tampilPesan(
                             PemasokPanel.this,
                             "Gagal menghapus pemasok: " + ambilPesanError(e),
                             "Error",
