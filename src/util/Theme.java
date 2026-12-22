@@ -6,19 +6,16 @@ import javax.swing.table.JTableHeader;
 import java.awt.*;
 import java.io.File;
 
-/**
- * Menyimpan konstanta warna, font, dan helper styling agar seluruh GUI konsisten (Tema Merah Putih).
- */
 public class Theme {
 
     // Warna utama Merah Putih dan netral
-    public static final Color WARNA_UTAMA = new Color(185, 28, 28);        // Merah Koperasi (#B91C1C)
+    public static final Color WARNA_UTAMA = new Color(185, 28, 28);        // Merah Koperasi
     public static final Color WARNA_UTAMA_GELAP = new Color(153, 27, 27);  // Merah gelap aktif/hover
     public static final Color WARNA_PUTIH = Color.WHITE;
-    public static final Color WARNA_BG_FORM = new Color(245, 246, 248);    // Abu-abu lembut (#F5F6F8)
-    public static final Color WARNA_BORDER = new Color(226, 232, 240);     // Garis tepi tipis (#E2E8F0)
-    public static final Color WARNA_TEKS = new Color(30, 41, 59);          // Hitam arang (#1E293B)
-    public static final Color WARNA_TEKS_REDUP = new Color(100, 116, 139); // Abu-abu teks (#64748B)
+    public static final Color WARNA_BG_FORM = new Color(245, 246, 248);    // Abu-abu background
+    public static final Color WARNA_BORDER = new Color(226, 232, 240);     // Garis tepi tipis
+    public static final Color WARNA_TEKS = new Color(30, 41, 59);          // Hitam 
+    public static final Color WARNA_TEKS_REDUP = new Color(100, 116, 139); // Abu-abu teks
 
     // Warna tombol aksi
     public static final Color WARNA_SUKSES = new Color(21, 128, 61);       // Hijau simpan/sukses
@@ -45,9 +42,7 @@ public class Theme {
     private Theme() {
     }
 
-    /**
-     * Membuat panel kartu putih dengan border tipis dan padding yang rapi.
-     */
+    // Membuat panel kartu putih dengan border tipis dan padding yang rapi.
     public static JPanel createCardPanel(int padding) {
         JPanel card = new JPanel();
         card.setBackground(WARNA_PUTIH);
@@ -57,9 +52,7 @@ public class Theme {
         return card;
     }
 
-    /**
-     * Menata gaya tombol agar terlihat bersih dan modern.
-     */
+    // Menata gaya tombol agar terlihat bersih dan modern.
     public static void styleButton(JButton btn, Color bg, Color fg) {
         btn.setBackground(bg);
         btn.setForeground(fg);
@@ -71,9 +64,6 @@ public class Theme {
         btn.setBorder(BorderFactory.createEmptyBorder(8, 16, 8, 16));
     }
 
-    /**
-     * Menata gaya JTable agar rapi dan mudah dibaca.
-     */
     public static void styleTable(JTable table) {
         table.setFont(FONT_BIASA);
         table.setRowHeight(28);
@@ -90,9 +80,7 @@ public class Theme {
         header.setReorderingAllowed(false);
     }
 
-    /**
-     * Memuat gambar dari folder assets secara aman (mengembalikan null jika file belum ada).
-     */
+    // Memuat gambar dari folder assets secara aman (mengembalikan null jika file belum ada).
     public static ImageIcon loadIcon(String path, int width, int height) {
         File file = new File(path);
         if (!file.exists()) {
@@ -103,9 +91,7 @@ public class Theme {
         return new ImageIcon(scaled);
     }
 
-    /**
-     * Menampilkan pop-up pesan bertema Merah Putih.
-     */
+    // Menampilkan pop-up pesan bertema Merah Putih.
     public static void tampilPesan(Component parent, String pesan, String judul, int tipe) {
         Window owner = parent != null ? SwingUtilities.getWindowAncestor(parent) : null;
         if (parent instanceof Window) {
@@ -154,9 +140,7 @@ public class Theme {
         dialog.setVisible(true);
     }
 
-    /**
-     * Menampilkan pop-up konfirmasi Ya/Batal bertema Merah Putih.
-     */
+    // Menampilkan pop-up konfirmasi Ya/Batal bertema Merah Putih.
     public static boolean tampilKonfirmasi(Component parent, String pesan, String judul) {
         Window owner = parent != null ? SwingUtilities.getWindowAncestor(parent) : null;
         if (parent instanceof Window) {
@@ -204,9 +188,7 @@ public class Theme {
         return hasil[0];
     }
 
-    /**
-     * Menampilkan pop-up teks panjang (struk/laporan/detail) bertema Merah Putih.
-     */
+    // Menampilkan pop-up teks panjang (struk/laporan/detail) bertema Merah Putih.
     public static void tampilTeks(Component parent, String teks, String judul) {
         Window owner = parent != null ? SwingUtilities.getWindowAncestor(parent) : null;
         if (parent instanceof Window) {

@@ -37,7 +37,7 @@ public class LoginFrame extends JFrame {
         gbc.gridx = 0;
         gbc.weightx = 1.0;
 
-        // Logo KopDes (jika sudah ada di assets/logo_kopdes.png)
+        // Logo KopDes 
         ImageIcon logo = Theme.loadIcon("assets/logo_kopdes.png", 88, 64);
         if (logo != null) {
             JLabel logoLabel = new JLabel(logo, SwingConstants.CENTER);

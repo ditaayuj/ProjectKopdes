@@ -19,9 +19,6 @@ import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Halaman Kasir (layout POS 2 kolom) untuk transaksi penjualan, keranjang belanja, pembayaran, dan cetak struk.
- */
 public class KasirPanel extends JPanel {
     private final Pengguna pengguna;
     private final PenjualanService penjualanService;
