@@ -3,18 +3,16 @@ package model;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-//Model header transaksi penjualan (tabel penjualan).
 public class Penjualan {
     private int idPenjualan;
     private String noTransaksi;
     private LocalDateTime tanggal;
     private int idPengguna;
-    private Integer idAnggota; // Nullable untuk pelanggan umum
+    private Integer idAnggota;
     private BigDecimal total;
     private BigDecimal uangBayar;
     private BigDecimal kembalian;
 
-    // Field bantu untuk tampilan riwayat/struk (hasil JOIN)
     private String namaKasir;
     private String namaAnggota;
 

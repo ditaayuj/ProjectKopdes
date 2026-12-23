@@ -9,7 +9,6 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 
-// Service untuk mengambil riwayat transaksi dan menyusun laporan penjualan.
 public class LaporanService {
     private final PenjualanDAO penjualanDAO;
 

@@ -10,7 +10,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-// Implementasi interface DapatDicetak untuk mencetak laporan penjualan per periode.
 public class LaporanPenjualan implements DapatDicetak {
     private final LocalDate startDate;
     private final LocalDate endDate;

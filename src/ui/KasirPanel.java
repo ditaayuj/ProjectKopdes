@@ -176,7 +176,6 @@ public class KasirPanel extends JPanel {
         add(leftCard, BorderLayout.CENTER);
         add(rightCard, BorderLayout.EAST);
 
-        // Event Listeners
         hapusBtn.addActionListener(e -> hapusItem());
         prosesBtn.addActionListener(e -> prosesTransaksi());
         bayarField.getDocument().addDocumentListener(new DocumentListener() {
